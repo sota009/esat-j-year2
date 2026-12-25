@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Quest｜世界一周 • ESAT-J YEAR 2</title>
+<style>
+:root{color-scheme:light;--ink:#142b35;--muted:#45606b;--teal:#006854;--line:#cddbd6;--paper:#f2f7f4}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:24px clamp(14px,4vw,42px) 44px}h2,h3,p{margin:0 0 12px}h2{font-size:1.55rem}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,28px);margin:14px 0}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.split{justify-content:space-between}button,select{font:inherit;color:inherit;padding:8px 13px;min-height:44px;border-radius:9px;border:1px solid #8ca9a0;background:white}select{max-width:100%}button{cursor:pointer}@media(hover:hover){button:hover{background:#e6f3ec}}button:disabled{opacity:.55;cursor:default}.primary,[aria-current=true]{background:var(--teal);border-color:var(--teal);color:white}.primary:hover,[aria-current=true]:hover{background:#005443}a{color:#005b4a}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ab5821;outline-offset:3px}.meta{color:var(--teal);font-weight:750;margin-bottom:5px}.prompt{white-space:pre-line;background:#f0f6f2;border-radius:10px;padding:14px;font-size:1.13rem}.english{font:1.35rem/1.5 Georgia,serif}.status{min-height:30px;font-weight:750}.clock{font-size:2rem;font-variant-numeric:tabular-nums;line-height:1.2}.question-header{position:sticky;top:0;z-index:1;background:white;padding:7px 0}.muted,small{color:var(--muted)}.frames{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}.frames.single{grid-template-columns:1fr;max-width:700px}figure{margin:0;position:relative}figure img{display:block;width:100%;height:auto;border-radius:9px;border:1px solid var(--line)}figcaption{position:absolute;top:5px;left:5px;background:white;border-radius:5px;padding:0 7px;font-weight:700}audio{display:block;width:min(100%,380px);margin:8px 0}details{margin-top:13px}summary{cursor:pointer;font-weight:700}details p{margin-top:10px}.review-list{padding-left:1.6rem}.review-list li{margin:8px 0}.check label{display:block;margin:8px 0}footer{margin-top:22px;font-size:.875rem}footer li{margin:4px 0}[hidden]{display:none!important}@media(max-width:540px){main{padding-top:12px}.frames:not(.single){grid-template-columns:1fr}.frames:not(.single) figure{max-width:360px}.clock{font-size:1.55rem}}
+
+.home-screen,.home-footer{max-width:810px;margin-inline:auto}
+.home-heading{padding:clamp(28px,8vh,88px) 0 30px}
+.exam-name{font-size:.94rem;font-weight:750;letter-spacing:.10em;color:#006854;margin:0 0 10px}
+.home-heading h1{margin:0;font-size:clamp(1.9rem,5.5vw,3.35rem);line-height:1.2;letter-spacing:-.035em}
+.mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mode-card{display:grid;justify-items:start;align-content:start;gap:7px;text-align:left;padding:clamp(19px,4vw,30px);border-radius:20px;min-height:188px}
+.mode-card{background:#fff;border-color:#a3b9b0;color:#142b35}
+@media(hover:hover){.mode-card:hover{background:#e9f4ee;border-color:#568375}}
+.mode-card:active{background:#dcece4;border-color:#568375}
+.mode-title{font-size:clamp(1.35rem,3.2vw,1.75rem);font-weight:780;line-height:1.25}
+.mode-detail{font-size:.9375rem}
+.mode-detail{color:#45606b}
+.mode-icon{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;margin-bottom:9px}
+.mode-icon{background:#e5f1eb;color:#155e4d}
+.clock-icon::before{content:"";width:19px;height:19px;border:2px solid currentColor;border-radius:50%}
+.clock-icon::after{content:"";position:absolute;top:15px;left:20px;width:5px;height:7px;border-left:2px solid;border-bottom:2px solid;border-radius:0 0 0 2px}
+.stack-icon::before,.stack-icon::after{content:"";position:absolute;width:14px;height:17px;border:2px solid;border-radius:3px;background:#e5f1eb}
+.stack-icon::before{top:9px;left:16px}
+.stack-icon::after{top:13px;left:11px}
+.home-options{margin-top:18px;border-bottom:1px solid #cddbd6;padding-bottom:14px}
+.record-option{display:inline-flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+.record-option input{width:19px;height:19px;margin:0;accent-color:#006854}
+.home-options small,.home-options p{display:block;margin:0 0 3px 28px}
+.home-footer{color:#45606b;margin-top:14px}
+.footer-links{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.footer-links details{flex:1 1 180px;margin:0}
+.footer-links a{white-space:normal}
+.home-footer>p{margin-top:10px}
+#navigation{margin-top:12px}
+#navigation select{display:block;max-width:100%;margin-top:4px}
+#timerStatus{flex-basis:100%;min-height:0;margin:0;font-size:.94rem}
+#timerStatus:empty{display:none}
+#actions{margin:4px 0 12px}
+.model-player{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.model-player h3{margin:0 0 8px;font-size:1rem}
+.model-player label{display:inline-flex;align-items:center;gap:6px}
+#modelSeek{flex:1;min-width:0;height:44px;accent-color:var(--teal)}
+#modelTime{white-space:nowrap;font-size:.875rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+#modelError{margin:0;color:var(--muted);font-size:.9rem}
+#recordingBadge{font-size:.9rem;color:#8c2532;font-weight:700}
+#soundCheck{font-size:.9rem}
+#soundStatus{margin:0;font-size:.9rem}
+.image-zoom{width:100%;padding:0;border:0;border-radius:9px;display:block}
+#imageDialog{width:min(94vw,850px);max-height:94dvh;border:1px solid var(--line);border-radius:12px;padding:12px;background:white;color:var(--ink)}
+#imageDialog::backdrop{background:#102928bb}
+#imageDialog img{display:block;width:100%;height:auto}
+#zoomArtwork{position:relative;margin-top:8px}
+.image-zoom{position:relative}
+.me-label{position:absolute;transform:translate(-50%,-50%);pointer-events:none;background:white;color:#111;border:1px solid #172526;border-radius:4px;padding:0 5px;font-size:.8rem;line-height:1.2;font-weight:800}
+.frames:not(.single) figcaption{left:auto;right:5px}
+.me-label::after{content:"";position:absolute;top:50%;transform:translateY(-50%);border:4px solid transparent}
+.me-label[data-pointer=right]::after{left:100%;border-left-color:#172526}
+.me-label[data-pointer=left]::after{right:100%;border-right-color:#172526}
+@media(max-width:540px){.frames:not(.single) figure{max-width:280px;width:100%;margin-inline:auto}.frames.compact-story figure{max-width:215px}}
+#history{margin-top:14px;background:#e5f1eb;border:1px solid #91b5a7;border-radius:16px}
+#history summary{padding:14px clamp(16px,3vw,24px);min-height:56px;color:#084d42;font-size:1.125rem}
+#history[open] summary{border-bottom:1px solid #b8d3c6}
+#history>.row,#historyEmpty{margin:0;padding:12px clamp(16px,3vw,24px) 16px}
+#historyEmpty{color:var(--muted)}
+#history select{max-width:100%}
+#pastSets,#entryDate{flex:1 1 100%;min-width:0}
+#resetFilters{background:transparent;border-color:transparent;text-decoration:underline;color:var(--teal)}
+#history .history-filters{padding-bottom:0}
+.bookmark-button{font-size:.875rem}
+.bookmark-button[aria-pressed=true]{background:#e5f1eb;border-color:var(--teal)}
+.storage-status{margin-top:8px;color:var(--muted)}
+.practice-timer{display:flex;gap:6px;font-variant-numeric:tabular-nums}
+.practice-timer div{display:grid;min-width:70px;padding:5px 8px;text-align:center;border:1px solid var(--line);border-radius:9px;background:#f2f7f4;line-height:1.35}
+.practice-timer span{color:var(--muted);font-size:.875rem}
+.practice-timer strong{font-size:1.15rem}
+.practice-timer [data-running=true]{background:#e5f1eb;border-color:var(--teal)}
+#practiceControls{margin:4px 0 12px}
+@media(max-width:350px){.home-heading h1{font-size:1.65rem}}
+@media(max-width:540px){.home-heading{padding:34px 0 23px}.mode-grid{grid-template-columns:1fr;gap:10px}.mode-card{min-height:105px;grid-template-columns:42px 1fr;column-gap:14px;row-gap:4px;align-content:center}.mode-icon{grid-row:span 2;margin:0;align-self:center}.home-options{margin-top:10px}}
+.answer-pair{margin:12px 0;padding:10px 14px;border-left:3px solid #91b5a7;background:#f2f7f4;border-radius:0 8px 8px 0}
+.answer-pair p{margin:0}
+.answer-pair .answer-translation{margin-top:6px;color:var(--muted)}
+.question-translation{margin-top:0}
+#numberPicker{width:100%}#navigation label{display:block;margin-top:8px}
+ #practiceReview details{margin:10px 0;border:1px solid #bfd6df;padding:12px;border-radius:12px}
+ #practiceReview summary{cursor:pointer;font-weight:700;color:#12635e}
+ </style>
+<link rel="stylesheet" href="tour.css"></head>
+<body>
+<main>
+<section id="setup" class="home-screen" aria-labelledby="page-title">
+<div id="tour">
+<div class="bar"><div class="wrap">
+<h1 id="page-title"><svg width="43" height="43" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#153760" d="M10 1h12v2h4v3h3v4h2v12h-2v4h-3v3h-4v2H10v-2H6v-3H3v-4H1V10h2V6h3V3h4z"/><path fill="#268afa" d="M10 3h12v2h4v3h2v4h1v8h-1v4h-3v3h-5v2h-8v-2H7v-3H5v-4H3v-8h1V8h3V5h3z"/><path fill="#70de65" d="M10 3h9v3h-4v3h-4v3h3v3H8v-2H4V9h3V6h3zm-2 14h8v2h4v4h-4v3h-3v-4h-3v-2H8zm14-7h5v3h2v6h-4v-3h-5v-4h2z"/><path fill="white" d="M8 7h4v2H8v3H6V9h2z"/></svg>English<span>Quest</span></h1>
+<button id="daily" aria-label="連続ログイン"><i>🔥</i><b id="days"></b>日</button>
+<button id="pass"><svg viewBox="0 0 24 24" width="24" fill="#1765ce"><rect x="3" y="1" width="18" height="22" rx="3"/><g stroke="white" fill="none"><circle cx="12" cy="10" r="5"/><ellipse cx="12" cy="10" rx="2" ry="5"/><path d="M7 10h10M8 18h8"/></g></svg>パスポート</button>
+</div></div>
+<div class="wrap">
+<div class="board">
+<div id="view"><div><strong id="stage"></strong><h2 id="city"></h2><span id="country"></span></div></div>
+<div class="mission"><div class="mic"><svg width="30" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg></div><div><b id="task"></b><div id="parts"></div></div><button class="go" id="play"><span>▶</span> <span id="cta"></span></button></div>
+</div>
+<div class="route"><div class="row split"><h2><svg width="25" viewBox="0 0 24 24" fill="none" stroke="#186bde" stroke-width="2" stroke-linejoin="round"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>世界一周ルート</h2><b id="count"></b></div><div id="stops"></div></div>
+<div id="notice" role="status"></div>
+<h2 class="training">ESAT-J YEAR 2 <small>自由練習</small></h2>
+</div></div>
+<dialog id="popup"><form method="dialog"><button aria-label="閉じる">×</button></form><div id="inside"></div></dialog>
+  <form id="settings">
+    <div class="mode-grid">
+      <button class="mode-card" id="start" type="submit" name="mode" value="exam">
+        <span class="mode-icon clock-icon" aria-hidden="true"></span>
+        <span class="mode-title">模擬試験</span>
+        <span class="mode-detail">制限時間で全8問を順に解く</span>
+      </button>
+      <button class="mode-card" id="practice" type="submit" name="mode" value="practice">
+        <span class="mode-icon stack-icon" aria-hidden="true"></span>
+        <span class="mode-title">パート練習</span>
+        <span class="mode-detail">各形式10問×3組・ヒントと模範解答付き</span>
+      </button>
+    </div>
+    <details id="history">
+      <summary>過去の問題を復習</summary>
+      <div class="row history-filters">
+        <label><input type="checkbox" id="savedOnly"> ブックマークのみ</label>
+        <select id="partFilter" aria-label="パートで絞り込む">
+          <option value="">すべてのパート</option>
+          <option value="A">Part A</option>
+          <option value="B">Part B</option>
+          <option value="C">Part C</option>
+          <option value="D">Part D</option>
+        </select>
+        <button id="resetFilters" type="button" hidden>絞り込みを解除</button>
+      </div>
+      <p id="historyEmpty">まだ練習履歴がありません。</p>
+      <div class="row" id="historyActions" hidden>
+        <select id="pastSets" aria-label="復習する問題またはセット"></select>
+        <small id="entryDate"></small>
+        <button id="reviewSet" class="primary" type="submit" name="mode" value="review">復習する</button>
+        <button id="retakeSet" type="submit" name="mode" value="retake">全8問を本番形式で解く</button>
+        <button id="saveEntry" class="bookmark-button" type="button"></button>
+        <button id="deleteSet" type="button">この履歴を削除</button>
+      </div>
+    </details>
+    <p id="libraryStatus" class="storage-status" role="status" hidden></p>
+    <div class="home-options">
+      <label class="record-option"><input type="checkbox" id="record" aria-describedby="recordHelp"> 解答を録音する</label>
+      <button type="button" id="soundCheck">音が聞こえるか確認</button>
+      <p id="soundStatus" class="muted" role="status" hidden></p>
+      <small id="recordHelp" hidden>ホームに戻るか、ページを閉じると録音が消えます。</small>
+      <p id="setupStatus" role="status" class="muted" hidden></p>
+    </div>
+  <button hidden id="questStart" type="submit" value="quest"></button></form>
+</section>
+<section id="session" hidden>
+<div class="row split"><strong id="sessionTitle"></strong><div class="row"><button id="bookmarkSet" class="bookmark-button" type="button"></button><button id="exit">ホームに戻る</button></div></div>
+<nav id="navigation" aria-label="練習する問題" hidden><label for="questionPicker"><strong>練習する問題を選ぶ</strong></label><select id="questionPicker"></select>
+ <label for="numberPicker"><strong>問題番号（各組10問）</strong></label>
+ <select id="numberPicker"><option value="-1">ランダムセット</option></select>
+ <p id="contextB" class="muted" hidden></p></nav>
+<article class="card">
+<div class="row split question-header"><div><p class="meta" id="index"></p><h2 id="heading" tabindex="-1"></h2></div><div id="clock" class="clock" hidden></div>
+<div id="practiceTimer" class="practice-timer" role="group" aria-label="練習タイマー" hidden>
+  <div id="prepTime"><span>準備</span><strong id="prepValue"></strong></div>
+  <div id="answerTime"><span>解答</span><strong id="answerValue"></strong></div>
+</div><p id="timerStatus" class="status" role="status"></p></div>
+<p id="instruction"></p>
+<div id="practiceControls" class="row" hidden><button id="bookmarkQuestion" class="bookmark-button" type="button" aria-pressed="false"></button></div>
+<div class="row" id="actions">
+<button class="primary" id="ready">問題を始める</button>
+<button id="listen" hidden></button>
+<button id="respond" hidden>解答を始める</button>
+<button id="finish" hidden>解答を終える</button>
+<button class="primary" id="next" hidden>次の問題</button>
+<span id="recordingBadge" hidden>● 録音中</span>
+</div>
+<div id="material"></div>
+<section id="modelPlayer" class="model-player" aria-labelledby="modelTitle" hidden>
+  <h3 id="modelTitle">音読のお手本</h3>
+  <audio id="modelAudio" preload="metadata" hidden></audio>
+  <div class="row">
+    <input id="modelSeek" type="range" min="0" max="0" step="0.1" value="0" aria-label="お手本の再生位置" disabled>
+    <span id="modelTime">0:00 / 0:00</span>
+  </div>
+  <div class="row">
+    <button class="primary" id="modelToggle" type="button">再生</button>
+    <button id="modelRestart" type="button">最初から</button>
+    <label>速度
+      <select id="modelRate">
+        <option value="0.75">0.75倍</option>
+        <option value="0.9">0.9倍</option>
+        <option value="1" selected>1倍</option>
+        <option value="1.25">1.25倍</option>
+        <option value="1.5">1.5倍</option>
+      </select>
+    </label>
+  </div>
+  <p id="modelError" role="status" hidden></p>
+</section>
+<div id="practiceReview" hidden></div>
+</article>
+</section>
+<section id="results" class="card" hidden><div class="row split"><h2 id="resultTitle" tabindex="-1">試験終了</h2><div class="row"><button id="bookmarkResult" class="bookmark-button" type="button"></button><button id="home">ホームに戻る</button></div></div><p id="resultHelp"></p><ol class="review-list" id="reviewList"></ol></section>
+<section class="card check" id="checklist" hidden><h2>自己評価</h2>
+<label><input type="checkbox"> コミュニケーション · 質問や絵に合った内容を伝えられた</label>
+<label><input type="checkbox"> 文法・語彙 · 時制、語順、単語を内容に合わせて使えた</label>
+<label><input type="checkbox"> 音声 · 聞き取りやすい声、速さ、区切りで話せた</label></section>
+<footer class="home-footer" id="homeFooter"><div class="footer-links"><details><summary>出題形式・過去問</summary>
+<p>公開された令和5〜7年度の問題は、いずれも音読2問、会話4問、イラスト説明1問、ナレーション1問です。この教材では音読に30〜40語程度の英文を用い、会話では日常の質問・選択と理由・質問作りを練習します。イラストでは物の位置と人の行動を、ナレーションでは過去の出来事を順に伝えます。</p>
+<p>準備／解答の順で、Aは30／45秒、B-1〜3は準備なし／20秒、B-4は15／20秒、Cは20／45秒、Dは30／50秒です。解答例は練習用です。模擬試験またはパート練習を始めるたびに、各パートの出題順を入れ替えて出題します。<span id="bankInfo"></span></p>
+<ul>
+<li><a href="https://global-navi.metro.tokyo.lg.jp/files/353/000353/att_0000025.pdf" target="_blank" rel="noopener">令和5年度 問題及び解答例（PDF）</a></li>
+<li><a href="https://global-navi.metro.tokyo.lg.jp/files/353/000353/att_0000033.pdf" target="_blank" rel="noopener">令和6年度 問題及び解答例（PDF）</a></li>
+<li><a href="https://global-navi.metro.tokyo.lg.jp/files/353/000353/att_0000038.pdf" target="_blank" rel="noopener">令和7年度 問題及び解答例（PDF）</a></li>
+</ul></details><a id="download" href="./esat-j-year2-practice.html" download>模擬試験のHTMLを保存</a></div><p>東京都教育委員会の公開資料をもとに作成した非公式教材</p></footer>
+</main>
+<dialog id="imageDialog" aria-labelledby="zoomTitle">
+  <div class="row split"><strong id="zoomTitle">イラスト</strong><button id="closeImage" type="button">閉じる</button></div>
+  <div id="zoomArtwork"><img id="zoomImage" alt=""></div>
+</dialog>
+<script id="data" type="application/json">[{"name": "学校と放課後", "student": "エマ", "a": [["Hello, everyone! I like making things with my brother. We often make small toys at home. Last Sunday, we made a robot from old boxes. I want to show it to my friends tomorrow.", "Last Sunday のあとで軽く区切り、最後の文は show it to my friends をひとまとまりにして読みましょう。", "みなさん、こんにちは！ 私は兄（弟）と一緒に物を作るのが好きです。家でよく小さなおもちゃを作ります。この前の日曜日には、古い箱を使ってロボットを作りました。明日、友達にそれを見せたいです。", "./media-v15/0-a0.mp3"], ["This is Leo. He is from Canada. He joined our basketball team last month. His first game is this Saturday. If you are free, please come to the gym and watch him play.", "last month と this Saturday をはっきり読み、過去とこれからの予定が聞き分けられるようにしましょう。", "こちらはレオです。カナダ出身です。先月、私たちのバスケットボールチームに入りました。初めての試合は今週の土曜日です。時間があれば、体育館に来て、彼のプレーを見てください。", "./media-v15/0-a1.mp3"]], "b": [["What do you usually do after school?", "I usually play basketball with my friends.", "ふだんの習慣は現在形で答えます。usually は play の前に置けます。", "私はふだん、友達とバスケットボールをします。", "./media-v15/0-b0.mp3"], ["Which do you like better, studying alone or studying with friends?", ["I like studying with friends better.", "I like studying alone better."], "like のあとに studying with friends を続け、どちらを選んだか伝えます。", ["友達と一緒に勉強する方が好きです。", "一人で勉強する方が好きです。"], "./media-v15/0-b1.mp3"], ["Why do you think so?", ["Because my friends can help me when I have a question.", "Because I can study at my own speed."], "直前に選んだ答えに合う理由を、because に続けます。", ["分からないことがあるときに、友達が助けてくれるからです。", "自分のペースで勉強できるからです。"], "./media-v15/0-b2.mp3"]], "ask": ["先週末にしたこと", "What did you do last weekend?", "過去の出来事を聞くときは、What did you ＋ 動詞の原形の語順にします。", "先週末は何をしましたか？"], "c": ["図書室", "There are two books on the table. A bag is under the table. There is a poster on the wall. A girl is reading a book. A boy is holding a book by the shelf. Another student is pointing at the poster.", "本が2冊なので There are を使います。位置には on や under、動作には is ＋ 動詞の -ing 形を使えます。", "テーブルの上に本が2冊あります。テーブルの下にかばんがあります。壁にポスターが貼ってあります。女の子が本を読んでいます。男の子が本棚のそばで本を持っています。別の生徒がポスターを指さしています。"], "d": ["Last week, I went to the park with my friend. I kicked a ball while he was reading a book. The ball went into the pond, and my friend pointed at it. He got the ball with a net, and I raised both hands.", "kicked や went などの過去形で話します。最後に、網でボールを取った人と、両手を上げた人を伝えましょう。", "先週、友達と公園へ行きました。友達が本を読んでいる間、私はボールを蹴りました。ボールが池に入り、友達はそれを指さしました。友達が網でボールを取り、私は両手を上げました。"], "marks": [[24, 14, "right"], [26, 15, "left"], [27, 23, "left"]], "images": ["./media-v15/c0.webp", "./media-v15/d00.webp", "./media-v15/d01.webp", "./media-v15/d02.webp"], "bPromptJa": ["放課後はふだん何をしますか？", "一人で勉強するのと、友達と勉強するのでは、どちらが好きですか？", "なぜそう思いますか？"]}, {"name": "友達と休日", "student": "ノア", "a": [["On Sunday mornings, I help at a small store near my house. My aunt works there. I put fruit in bags and talk to the people who come in. I always enjoy helping her.", "On Sunday mornings で時間を示し、I put fruit in bags と and talk to ... を自然につなげましょう。", "日曜日の朝は、家の近くの小さなお店を手伝います。おばがそこで働いています。私は果物を袋に入れたり、お店に来た人と話したりします。おばの手伝いはいつも楽しいです。", "./media-v15/1-a0.mp3"], ["This is Mia, our new classmate from Australia. She loves taking pictures of birds. Yesterday, she showed me some pictures of birds in her town. She wants to take pictures in our park, too.", "our new classmate from Australia をひとまとまりで読み、Yesterday のあとで軽く区切りましょう。", "こちらは、オーストラリアから来た新しいクラスメートのミアです。鳥の写真を撮るのが大好きです。昨日、地元の鳥の写真を何枚か見せてくれました。こちらの公園でも写真を撮りたいそうです。", "./media-v15/1-a1.mp3"]], "b": [["What do you enjoy doing on a day off?", "I like to ride my bike in the park.", "like to ＋ 動詞の原形で、好きなことを答えられます。", "私は公園で自転車に乗るのが好きです。", "./media-v15/1-b0.mp3"], ["Which do you like better, going to the beach or going to the mountains?", ["I like going to the beach better.", "I like going to the mountains better."], "beach と mountains のうち一方を選び、答えの中に入れます。", ["海辺に行く方が好きです。", "山に行く方が好きです。"], "./media-v15/1-b1.mp3"], ["Why do you think so?", ["Because I can swim and play in the sand there.", "Because I like walking in the forest."], "there は直前の答えで選んだ場所を指します。山を選んだ場合は、その理由を話しましょう。", ["そこで泳いだり、砂浜で遊んだりできるからです。", "森の中を歩くのが好きだからです。"], "./media-v15/1-b2.mp3"]], "ask": ["今度の日曜日にすること", "What are you going to do this Sunday?", "予定には be going to が使えます。相手に尋ねるので What are you ...? の語順にします。", "今度の日曜日は何をする予定ですか？"], "c": ["公園", "There is a hat on the bench. A ball is under it. There is a big tree next to the bench. A girl is riding a bike. A boy is flying a kite. Another student is taking a picture.", "it は直前の the bench を指します。riding a bike と flying a kite で、見える動作を具体的に説明します。", "ベンチの上に帽子があります。その下にボールがあります。ベンチのそばに大きな木があります。女の子が自転車に乗っています。男の子がたこを揚げています。別の生徒が写真を撮っています。"], "d": ["Last week, I made a cake with my sister. I mixed the ingredients in a bowl, and she held the milk. Then she put strawberries on the cake, and I took a picture. Finally, we gave the cake to our mother. She smiled.", "mixed、put、gave などを使い、準備からプレゼントまで順に伝えましょう。put は過去形も put です。", "先週、姉（妹）とケーキを作りました。私はボウルで材料を混ぜ、姉（妹）は牛乳を持っていました。それから、姉（妹）がケーキにイチゴをのせ、私が写真を撮りました。最後に、私たちは母にケーキを渡しました。母はほほえみました。"], "marks": [[25, 23, "right"], [19, 25, "right"], [13, 30, "right"]], "images": ["./media-v15/c1.webp", "./media-v15/d10.webp", "./media-v15/d11.webp", "./media-v15/d12.webp"], "bPromptJa": ["休みの日は何をするのが好きですか？", "海辺に行くのと、山に行くのでは、どちらが好きですか？", "なぜそう思いますか？"]}, {"name": "家と地域", "student": "リリー", "a": [["I started growing tomatoes this spring. Every morning, I give them water before school. Last week, I picked my first tomato and shared it with my family. Now we want to grow some more vegetables.", "Every morning と Last week のあとで軽く区切り、picked と shared の語尾も聞こえるように読みましょう。", "この春、トマトを育て始めました。毎朝、学校に行く前に水をやります。先週、初めてトマトを収穫し、家族と分け合いました。今はほかの野菜も育てたいと思っています。", "./media-v15/2-a0.mp3"], ["This is Ben. He came here from New Zealand in April. He likes cooking with his family. Tomorrow, he will make a dish from his country at our school festival. Please come and try it.", "New Zealand を続けて読み、Tomorrow から行事の話に移るところで間を取ります。", "こちらはベンです。4月にニュージーランドからこちらに来ました。家族と料理をするのが好きです。明日、私たちの学校の文化祭で、出身国の料理を作ります。ぜひ食べに来てください。", "./media-v15/2-a1.mp3"]], "b": [["What do you usually do to help your family at home?", "I usually wash the dishes after dinner.", "wash the dishes は「皿を洗う」。after dinner を加えると、いつするかも伝わります。", "私はふだん、夕食のあとに食器を洗います。", "./media-v15/2-b0.mp3"], ["Which do you like better, making things by hand or buying them at a store?", ["I like making things by hand better.", "I like buying things at a store better."], "by hand は「手で、自分の手で」。選んだ行動を making または buying で伝えます。", ["手作りする方が好きです。", "お店で買う方が好きです。"], "./media-v15/2-b1.mp3"], ["Why do you think so?", ["Because I can make something special for my friends.", "Because I can choose from many things there."], "Because I can ... で、選んだ行動でできることを理由にできます。", ["友達のために特別な物を作れるからです。", "お店ではいろいろな物の中から選べるからです。"], "./media-v15/2-b2.mp3"]], "ask": ["日本で食べてみたい料理", "What food would you like to try in Japan?", "食べ物の種類を尋ねる What food を先頭に置きます。try はここでは「食べてみる」です。", "日本ではどんな食べ物を食べてみたいですか？"], "c": ["調理室", "There are two apples on the table. A box is under the table. There is a clock on the wall. A girl is washing a cup. A boy is cutting a carrot. Another student is talking on the phone.", "apples は複数です。washing a cup や cutting a carrot のように、動詞だけでなく何を扱っているかも伝えます。", "テーブルの上にリンゴが2個あります。テーブルの下に箱があります。壁に時計がかかっています。女の子がカップを洗っています。男の子がニンジンを切っています。別の生徒が電話で話しています。"], "d": ["Last week, I went to the station with my friend. I looked at a map, and my friend held an umbrella. Then a woman dropped her bag. My friend pointed at her bag. Finally, I gave it back to her, and she smiled.", "各コマで誰が何をしたか伝えます。dropped her bag は「かばんを落とした」、gave it back to her は「それを彼女に返した」です。", "先週、友達と駅に行きました。私は地図を見て、友達は傘を持っていました。すると、女性がかばんを落としました。友達がそのかばんを指さしました。最後に、私がかばんを返すと、女性はほほえみました。"], "marks": [[24, 16, "right"], [46, 16, "right"], [69, 20, "left"]], "images": ["./media-v15/c2.webp", "./media-v15/d20.webp", "./media-v15/d21.webp", "./media-v15/d22.webp"], "bPromptJa": ["家ではふだん、家族のためにどんな手伝いをしますか？", "物を手作りするのと、お店で買うのでは、どちらが好きですか？", "なぜそう思いますか？"]}, {"student": "ソフィー", "a": [["I started swimming with my cousin last year. At first, I could not swim very far. Now I go to the pool twice a week. Next month, I will join a swimming race for the first time.", "At first、Now、Next month に注目し、時間の移り変わりが伝わるように読みます。", "去年、いとこと水泳を始めました。最初はあまり長い距離を泳げませんでした。今は週に2回プールに通っています。来月、初めて水泳の大会に出ます。", "./media-v15/3-a0.mp3"], ["This is Oliver, our new classmate from England. He enjoys drawing pictures of trains. He has a notebook full of his drawings. If you want to see them, please talk to him after class.", "If you want to see them のあとで軽く区切ります。", "こちらはイングランドから来た新しいクラスメートのオリバーです。電車の絵を描くのが好きです。描いた絵でいっぱいのノートを持っています。見てみたい人は、授業のあとに彼に話しかけてください。", "./media-v15/3-a1.mp3"]], "b": [["What do you want to learn this year?", "I want to learn how to play the guitar.", "I want to learn ... と言って、学びたいことを具体的に伝えます。", "ギターの弾き方を学びたいです。", "./media-v15/3-b0.mp3"], ["Which is better, doing homework in the morning or doing it at night?", ["I think doing homework in the morning is better.", "I think doing homework at night is better."], "I think ... is better. で、どちらがよいと思うか答えます。", ["朝に宿題をする方がよいと思います。", "夜に宿題をする方がよいと思います。"], "./media-v15/3-b1.mp3"], ["Why do you think so?", ["Because I have more energy in the morning.", "Because I have more free time at night."], "直前に選んだ時間帯に合う理由を話しましょう。", ["朝の方が元気があるからです。", "夜の方が自由な時間が多いからです。"], "./media-v15/3-b2.mp3"]], "ask": ["週末によく行く場所", "Where do you usually go on weekends?", "場所を尋ねる Where に続けて、ふだんの行動を現在形で聞きます。", "週末はふだんどこに行きますか？"], "c": ["美術室", "There are two paintbrushes on the table. A bucket is under the table. There is a picture on the wall. One student is painting a picture. Another student is washing their hands. A third student is carrying a chair.", "道具の位置には on や under、動作には is ＋ 動詞の -ing 形を使います。", "テーブルの上に絵筆が2本あります。テーブルの下にバケツがあります。壁に絵がかかっています。生徒の一人が絵を描いています。別の生徒が手を洗っています。もう一人の生徒がいすを運んでいます。"], "d": ["Last week, I worked in the school garden with my friend. I dug a hole, and she carried a watering can. Then I put a small plant in the hole, and she watered it. Finally, we looked at the plant, and she took a picture of it.", "dug、put、watered、took を使って、それぞれのコマで誰が何をしたか伝えます。", "先週、友達と学校の庭で作業しました。私は穴を掘り、友達はじょうろを運びました。それから、私は穴に小さな苗を入れ、友達が水をやりました。最後に二人で苗を見て、友達が写真を撮りました。"], "name": "学校と地域", "marks": [[63, 13, "right"], [24, 16, "right"], [20, 15, "right"]], "images": ["./media-v15/c3.webp", "./media-v15/d30.webp", "./media-v15/d31.webp", "./media-v15/d32.webp"], "bPromptJa": ["今年は何を学びたいですか？", "朝に宿題をするのと、夜にするのでは、どちらがよいですか？", "なぜそう思いますか？"]}, {"student": "ルーカス", "a": [["My class cleaned our school yard on Friday. I worked with two friends near the gate. We found many leaves under a big tree. It was hard work, but we were happy to see the clean yard.", "but の前で短く間を取り、気持ちの変化を伝えます。", "金曜日に、クラスで校庭を掃除しました。私は友達二人と門の近くを担当しました。大きな木の下に落ち葉がたくさんありました。大変でしたが、きれいになった校庭を見てうれしくなりました。", "./media-v15/4-a0.mp3"], ["This is Emma. She moved here from Canada in August. She plays the drums and practices after school on Tuesdays. She will play at our next school event. I hope you can come and listen.", "on Tuesdays と at our next school event をそれぞれまとめて読みます。", "こちらはエマです。8月にカナダから引っ越してきました。ドラムを演奏し、火曜日の放課後に練習しています。次の学校行事で演奏します。ぜひ聴きに来てください。", "./media-v15/4-a1.mp3"]], "b": [["What kind of books do you like to read?", "I like to read books about animals.", "本の種類を具体的に伝えます。books about ... も使えます。", "動物についての本を読むのが好きです。", "./media-v15/4-b0.mp3"], ["Which do you like to do, write a letter or make a phone call?", ["I like to write a letter.", "I like to make a phone call."], "like to のあとに動詞の原形を続けます。", ["手紙を書くのが好きです。", "電話をかけるのが好きです。"], "./media-v15/4-b1.mp3"], ["Why do you think so?", ["Because I can take my time and choose my words.", "Because I can hear my friend’s voice."], "Because のあとで、選んだ行動のよいところを伝えます。", ["時間をかけて言葉を選べるからです。", "友達の声を聞けるからです。"], "./media-v15/4-b2.mp3"]], "ask": ["昨日の放課後に行った場所", "Where did you go after school yesterday?", "過去の場所を尋ねるときは Where did you go ...? が使えます。", "昨日の放課後はどこへ行きましたか？"], "c": ["運動用具室", "A ball is on the bench. A pair of shoes is under the bench. A bag is hanging on the wall. One student is drinking water. Another student is sweeping the floor. A third student is carrying some cones.", "a pair of shoes は「靴一足」。何をしているかは、道具も一緒に説明すると伝わります。", "ベンチの上にボールがあります。下には靴が一足あります。壁にかばんが掛かっています。生徒の一人が水を飲んでいます。別の生徒が床を掃いています。もう一人の生徒がコーンを運んでいます。"], "d": ["Last week, I went to a reading room with my friend. I carried a box of books, and my friend held the door open. Then I put books on a table, and my friend put up a poster. Later, a child read a book while we sat nearby.", "visited で場面を示し、Then や Later で次のコマにつなげます。", "先週、友達と読書室へ行きました。私は本の入った箱を運び、友達はドアを開けて押さえてくれました。それから私はテーブルに本を置き、友達はポスターを貼りました。そのあと、私たちが近くに座り、子どもが一人、本を読みました。"], "name": "行事と趣味", "marks": [[56, 18, "left"], [31, 13, "right"], [17, 15, "right"]], "images": ["./media-v15/c4.webp", "./media-v15/d40.webp", "./media-v15/d41.webp", "./media-v15/d42.webp"], "bPromptJa": ["どんな本を読むのが好きですか？", "手紙を書くのと、電話をかけるのでは、どちらが好きですか？", "なぜそう思いますか？"]}, {"student": "メイ", "a": [["I take my dog for a walk before breakfast. We usually go to the river near our house. Yesterday, we saw some ducks on the water. My dog stopped and watched them for a long time.", "before breakfast と Yesterday をはっきり読み、ふだんの習慣と昨日の出来事を区別します。", "朝食前に犬を散歩させます。ふだんは家の近くの川へ行きます。昨日は水に浮かんでいるカモを見ました。犬は立ち止まり、長い間カモを見ていました。", "./media-v15/5-a0.mp3"], ["This is Alex. He came to our school in May. He likes growing flowers with his family. This Saturday, he will bring some flowers to our classroom. You can ask him how he grows them.", "This Saturday のあとで軽く区切り、最後の文の how he grows them をまとめて読みます。", "こちらはアレックスです。5月に私たちの学校に来ました。家族と花を育てるのが好きです。今週の土曜日は、教室に花を持ってきます。どうやって育てているか、彼に聞いてみてください。", "./media-v15/5-a1.mp3"]], "b": [["What did you do last Sunday?", "I went to the library with my sister.", "この前の日曜日の話なので went などの過去形を使います。", "姉（妹）と図書館に行きました。", "./media-v15/5-b0.mp3"], ["Which would you like to visit, a zoo or a science museum?", ["I would like to visit a zoo.", "I would like to visit a science museum."], "I would like to visit ... で行ってみたい方を答えます。", ["動物園に行ってみたいです。", "科学博物館に行ってみたいです。"], "./media-v15/5-b1.mp3"], ["Why do you think so?", ["Because I want to see a panda.", "Because I want to learn about space."], "実際に何を見たいか、何を学びたいかを話すと理由が伝わります。", ["パンダを見たいからです。", "宇宙について学びたいからです。"], "./media-v15/5-b2.mp3"]], "ask": ["来週末に会う予定の人", "Who are you going to meet next weekend?", "誰かを尋ねる Who のあとに、予定を聞く are you going to meet を続けます。", "来週末は誰と会う予定ですか？"], "c": ["音楽室", "There is a music book on a stand. A drum is by the window. A bag is under a chair. One student is playing the piano. Another student is playing the violin. A third student is wearing headphones.", "by the window は「窓のそば」。楽器名と動作を組み合わせて話します。", "譜面台の上に楽譜の本があります。窓のそばにドラムがあります。いすの下にかばんがあります。生徒の一人がピアノを弾いています。別の生徒がバイオリンを弾いています。もう一人の生徒がヘッドホンを着けています。"], "d": ["Last week, I had a picnic by the river with my friend. I put sandwiches on a blanket, and she poured a drink into a cup. The wind blew my hat away, and my friend pointed at it. I got my hat back while she stayed by the blanket.", "blew my hat away は「私の帽子を吹き飛ばした」。起きたことと、そのあと二人が何をしたかを順に説明します。", "先週、友達と川のそばでピクニックをしました。私は敷物の上にサンドイッチを置き、友達はコップに飲み物を注ぎました。風が帽子を吹き飛ばし、友達はそれを指さしました。友達が敷物のそばにいる間に、私は帽子を取り戻しました。"], "name": "暮らしと外出", "marks": [[23, 24, "right"], [13, 21, "right"], [64, 18, "right"]], "images": ["./media-v15/c5.webp", "./media-v15/d50.webp", "./media-v15/d51.webp", "./media-v15/d52.webp"], "bPromptJa": ["この前の日曜日は何をしましたか？", "動物園と科学博物館では、どちらに行ってみたいですか？", "なぜそう思いますか？"]}, {"name": "練習問題 7", "student": "ソフィー", "a": [["I like to walk to school with my neighbor. We usually take a road along the river. Yesterday we saw a small white bird in the water. I want to bring my camera tomorrow.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "近所の人と歩いて学校へ行くのが好きです。ふだんは川沿いの道を通ります。昨日、水の中に小さな白い鳥がいました。明日はカメラを持って行きたいです。", "./media-v15/6-a0.mp3"], ["This is Lily from Canada. She likes to draw birds and often goes to a park with her notebook. Last Saturday, she drew a small bird near the pond. You can see her picture today.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはカナダ出身のリリーです。鳥の絵を描くのが好きで、よくノートを持って公園へ行きます。この前の土曜日に池のそばで小さな鳥を描きました。今日、その絵を見られます。", "./media-v15/6-a1.mp3"]], "b": [["What do you usually eat for breakfast?", "I usually eat rice and eggs.", "質問の疑問詞に合う情報を、具体的に一つ答えましょう。", "ふだんはごはんと卵を食べます。", "./media-v15/6-b0.mp3"], ["Which do you like better, eating lunch inside or eating lunch outside?", ["I like eating lunch inside better.", "I like eating lunch outside better."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["屋内で昼食を食べる方が好きです。", "外で昼食を食べる方が好きです。"], "./media-v15/6-b1.mp3"], ["Why do you think so?", ["Because I can talk with my friends in the classroom.", "Because I can enjoy the fresh air."], "直前に選んだ方とつながる理由を伝えましょう。", ["教室で友達と話せるからです。", "新鮮な空気を楽しめるからです。"], "./media-v15/0-b2.mp3"]], "ask": ["ふだん行く図書館", "Which library do you usually go to?", "どの図書館かを尋ねる Which library に続けて英語で聞きましょう。", "ふだんはどの図書館に行きますか？"], "c": ["学校の玄関", "There are umbrellas in the stand. There are shoes on the mat. A clock is on the wall. A girl is looking into a locker. A boy is putting on his shoes. Another student is holding the door open.", "物がある場所と、人がしていることの両方を伝えましょう。", "傘立てに傘があります。マットの上に靴があります。壁に時計があります。女の子がロッカーの中を見ています。男の子が靴を履いています。別の生徒がドアを開けて押さえています。"], "d": ["Last week, I was outside school with my friend. I looked in my pockets, and she held a bag. Then she pointed at a key on the path, and I bent down. I picked up the key, and my friend smiled.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、学校の外で友達と一緒にいました。私はポケットを探り、友達はかばんを持っていました。それから友達が道にある鍵を指さし、私はかがみました。私が鍵を拾うと、友達はほほえみました。"], "marks": [[32, 17, "right"], [23, 20, "right"], [42, 17, "left"]], "images": ["./media-v15/c6.webp", "./media-v15/d60.webp", "./media-v15/d61.webp", "./media-v15/d62.webp"], "bPromptJa": ["朝食にはふだん何を食べますか？", "屋内で昼食を食べるのと、屋外で食べるのでは、どちらが好きですか？", "なぜそう思いますか？"]}, {"name": "練習問題 8", "student": "メイ", "a": [["On Saturdays, I help my grandfather in his garden. Last week, we picked some beans and took them to his kitchen. He made a soup with them. It was the best part of my day.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "土曜日は祖父の庭の手伝いをします。先週は豆を摘み、台所へ運びました。祖父はその豆でスープを作りました。その日でいちばん楽しい時間でした。", "./media-v15/7-a0.mp3"], ["This is Ben, a new member of our music club. He can play the piano and the guitar. At home, he practices the piano with his sister. They will play a song at our party.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらは音楽部の新しい部員、ベンです。ピアノとギターを演奏できます。家では姉（妹）とピアノの練習をします。二人は私たちの会で一曲演奏します。", "./media-v15/7-a1.mp3"]], "b": [["What kind of music do you listen to?", "I listen to music from movies.", "質問の疑問詞に合う情報を、具体的に一つ答えましょう。", "映画の音楽を聴きます。", "./media-v15/7-b0.mp3"], ["Which is better, writing with a pen or writing with a pencil?", ["I think writing with a pen is better.", "I think writing with a pencil is better."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["ペンで書く方がよいと思います。", "鉛筆で書く方がよいと思います。"], "./media-v15/7-b1.mp3"], ["Why do you think so?", ["Because my writing is easy to see.", "Because I can fix my mistakes easily."], "直前に選んだ方とつながる理由を伝えましょう。", ["自分の文字が見やすいからです。", "間違いを簡単に直せるからです。"], "./media-v15/0-b2.mp3"]], "ask": ["来月見たい映画", "What movie would you like to see next month?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "来月はどんな映画を見たいですか？"], "c": ["花屋", "There are several flowerpots on the table. A watering can is under the table. A basket is by the door. One student is cutting flowers. Another student is holding flowers. A woman is watering a plant.", "物がある場所と、人がしていることの両方を伝えましょう。", "テーブルの上に植木鉢がいくつかあります。テーブルの下にじょうろがあります。ドアのそばにかごがあります。生徒の一人が花を切っています。別の生徒が花を持っています。女性が植物に水をやっています。"], "d": ["Last week, I went to the library with my friend. I took a book out of my bag while she looked at a map. I put the book into the return box, and she pointed at a shelf. Later I took a book from a shelf while she read at a table.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、友達と図書館へ行きました。友達が地図を見ている間、私はかばんから本を取り出しました。私は返却口に本を入れ、友達は本棚を指さしました。そのあと、友達がテーブルで読書をしている間に、私は本棚から本を取りました。"], "marks": [[21, 15, "right"], [27, 15, "right"], [37, 15, "left"]], "images": ["./media-v15/c7.webp", "./media-v15/d70.webp", "./media-v15/d71.webp", "./media-v15/d72.webp"], "bPromptJa": ["どんな音楽を聴きますか？", "ペンで書くのと、鉛筆で書くのでは、どちらがよいですか？", "なぜそう思いますか？"]}, {"name": "練習問題 9", "student": "ルーカス", "a": [["My sister and I started a puzzle last Monday. It has a picture of a big castle. We worked on it for a short time every night. We finished it just before dinner yesterday.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "先週の月曜日、姉（妹）とパズルを始めました。大きなお城の絵が描かれています。毎晩少しずつ取り組み、昨日の夕食の直前に完成しました。", "./media-v15/8-a0.mp3"], ["This is Emma. She came from Australia last month. She enjoys running and often runs with her host sister on weekends. Next Sunday, they will run in a race near our school. Please come and watch.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはエマです。先月オーストラリアから来ました。走ることが好きで、週末はホームステイ先の姉妹とよく走ります。次の日曜日は、学校の近くの大会で走ります。ぜひ見に来てください。", "./media-v15/8-a1.mp3"]], "b": [["What do you want to be in the future?", "I want to be a science teacher.", "質問の疑問詞に合う情報を、具体的に一つ答えましょう。", "理科の先生になりたいです。", "./media-v15/8-b0.mp3"], ["Which do you prefer, playing a team sport or playing a sport alone?", ["I prefer playing a team sport.", "I prefer playing a sport alone."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["チームでスポーツをする方が好きです。", "一人でスポーツをする方が好きです。"], "./media-v15/8-b1.mp3"], ["Why do you think so?", ["Because I can work with my friends.", "Because I can practice at my own speed."], "直前に選んだ方とつながる理由を伝えましょう。", ["友達と協力できるからです。", "自分のペースで練習できるからです。"], "./media-v15/0-b2.mp3"]], "ask": ["今朝読んだ本", "What book did you read this morning?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "今朝は何の本を読みましたか？"], "c": ["駅のホーム", "A travel bag is on the bench. A sign is near the clock. There is a train next to the platform. A woman is reading a book. A boy is looking at his watch. A man is pointing at the train.", "物がある場所と、人がしていることの両方を伝えましょう。", "ベンチの上に旅行かばんがあります。時計の近くに案内表示があります。ホームの横に電車が止まっています。女性が本を読んでいます。男の子が腕時計を見ています。男性が電車を指さしています。"], "d": ["Last week, I was riding my bike while my friend was walking. It started raining. I held a newspaper over my head, and my friend held up her umbrella. Then she held the umbrella over both of us while I walked beside her and pushed my bike.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、友達が歩いている隣で私は自転車に乗っていました。雨が降ってきました。私は頭の上に新聞をかざし、友達は傘を差しました。それから友達が二人に傘を差し掛け、私は隣を歩きながら自転車を押しました。"], "marks": [[27, 15, "right"], [35, 25, "right"], [24, 19, "right"]], "images": ["./media-v15/c8.webp", "./media-v15/d80.webp", "./media-v15/d81.webp", "./media-v15/d82.webp"], "bPromptJa": ["将来、何になりたいですか？", "チームでスポーツをするのと、一人でするのでは、どちらが好きですか？", "なぜそう思いますか？"]}, {"name": "練習問題 10", "student": "ノア", "a": [["I joined the school art club this year. I like to draw trees and houses. Last Friday, our teacher showed us how to mix colors. Next week, I will paint a picture of our town.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "今年、学校の美術部に入りました。木や家を描くのが好きです。この前の金曜日に、先生が色の混ぜ方を教えてくれました。来週は町の絵を描きます。", "./media-v15/9-a0.mp3"], ["This is Alex from New Zealand. He likes to read about the sea. Yesterday, he showed me a book about fish from his country. He will bring the book to class tomorrow, so you can look at it.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはニュージーランド出身のアレックスです。海について読むのが好きです。昨日、出身国の魚の本を見せてくれました。明日、授業にその本を持ってくるので、見ることができます。", "./media-v15/9-a1.mp3"]], "b": [["Where do you usually spend your lunch break?", "I usually spend it in my classroom.", "質問の疑問詞に合う情報を、具体的に一つ答えましょう。", "ふだんは教室で過ごします。", "./media-v15/9-b0.mp3"], ["Which do you like better, visiting a farm or visiting a garden?", ["I like visiting a farm better.", "I like visiting a garden better."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["農場に行く方が好きです。", "庭園に行く方が好きです。"], "./media-v15/9-b1.mp3"], ["Why do you think so?", ["Because I want to see young animals.", "Because I like looking at flowers."], "直前に選んだ方とつながる理由を伝えましょう。", ["動物の赤ちゃんを見たいからです。", "花を見るのが好きだからです。"], "./media-v15/0-b2.mp3"]], "ask": ["来週会う予定の友達", "Which friend are you going to meet next week?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "来週はどの友達に会う予定ですか？"], "c": ["食堂", "There are cups on a tray. There is a bag under a table. A menu is on the wall. A boy is pouring water. A girl is carrying a plate. Another student is cleaning a table.", "物がある場所と、人がしていることの両方を伝えましょう。", "トレーの上にカップがあります。テーブルの下にかばんがあります。壁にメニューがあります。男の子が水を注いでいます。女の子がお皿を運んでいます。別の生徒がテーブルを拭いています。"], "d": ["Last week, I cleaned a classroom with my friend. I swept the floor, and she carried a bucket. Then I held a toy by a chair, and my friend pointed at it. Finally, I showed the toy to a younger student, and the student smiled.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、友達と教室の掃除をしました。私は床を掃き、友達はバケツを運びました。それから、私がいすのそばでおもちゃを持ち、友達がおもちゃを指さしました。最後に年下の生徒に見せると、その子はほほえみました。"], "marks": [[31, 19, "right"], [18, 23, "right"], [25, 25, "right"]], "images": ["./media-v15/c9.webp", "./media-v15/d90.webp", "./media-v15/d91.webp", "./media-v15/d92.webp"], "bPromptJa": ["昼休みはふだんどこで過ごしますか？", "農場に行くのと、庭園に行くのでは、どちらが好きですか？", "なぜそう思いますか？"]}, {"name": "練習問題 11", "student": "ソフィー", "a": [["At home, I often make breakfast on Sunday. I can cook eggs, but I am still learning to make bread. My mother helped me yesterday. I want to make some bread by myself next time.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "家では日曜日によく朝食を作ります。卵料理はできますが、パンの作り方はまだ勉強中です。昨日は母が手伝ってくれました。次は自分でパンを作りたいです。", "./media-v15/10-a0.mp3"], ["This is Kate, our new classmate. She is good at making bread. Last week, she brought some bread to our class party. Everyone liked it. She wants to show us how to make it one day.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらは新しいクラスメートのケイトです。パンを作るのが得意です。先週、クラスのパーティーにパンを持ってきました。みんな気に入りました。いつか作り方を教えたいそうです。", "./media-v15/10-a1.mp3"]], "b": [["What did you do yesterday evening?", "I watched a movie with my family.", "過去のことを答えるときは、動詞を過去形にします。", "家族と映画を見ました。", "./media-v15/10-b0.mp3"], ["Which is better, watching a movie at home or watching a movie at a theater?", ["I think watching a movie at home is better.", "I think watching a movie at a theater is better."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["家で映画を見る方がよいと思います。", "映画館で映画を見る方がよいと思います。"], "./media-v15/10-b1.mp3"], ["Why do you think so?", ["Because I can stop the movie when I want.", "Because the screen is much bigger."], "直前に選んだ方とつながる理由を伝えましょう。", ["好きなときに映画を止められるからです。", "スクリーンがずっと大きいからです。"], "./media-v15/0-b2.mp3"]], "ask": ["ふだん家で手伝うこと", "What do you usually do to help at home?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "ふだん家でどんな手伝いをしますか？"], "c": ["文化祭前の教室", "There is a piece of paper with stars on the desk. There are scissors next to the paper. A box is under the desk. One student is hanging a paper chain. Another student is cutting paper. Another student is putting tape on a poster.", "物がある場所と、人がしていることの両方を伝えましょう。", "机の上に星の付いた紙があります。その隣にはさみがあります。机の下に箱があります。生徒の一人が紙の輪飾りを掛けています。別の生徒が紙を切っています。別の生徒がポスターにテープを貼っています。"], "d": ["Last week, I made a lantern with my friend. I folded paper, and she cut some string. Then I put the paper on the lantern while she held it. Finally, I hung up the lantern and she took a picture.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、友達とランタンを作りました。私は紙を折り、友達はひもを切りました。それから、友達がランタンを持っている間に紙を付けました。最後に、私がランタンをつるし、友達が写真を撮りました。"], "marks": [[15, 17, "right"], [14, 15, "right"], [13, 19, "right"]], "images": ["./media-v15/c10.webp", "./media-v15/d100.webp", "./media-v15/d101.webp", "./media-v15/d102.webp"], "bPromptJa": ["昨日の夕方は何をしましたか？", "家で映画を見るのと、映画館で見るのでは、どちらがよいですか？", "なぜそう思いますか？"]}, {"name": "練習問題 12", "student": "メイ", "a": [["Our class is getting ready for a school event. My job is to make a sign for our room. I drew the letters yesterday, and my classmates will paint them today. I hope many people come.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "私たちのクラスは学校行事の準備をしています。私の係は教室の看板を作ることです。昨日は私が文字を書き、今日はクラスメートが色を塗ります。たくさんの人に来てほしいです。", "./media-v15/11-a0.mp3"], ["This is Tom from England. He takes pictures of old buildings. Yesterday, he went to the station to take some pictures. He is making a photo book and wants to put some pictures of our town in it.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはイングランド出身のトムです。古い建物の写真を撮ります。昨日は写真を撮りに駅へ行きました。写真集を作っていて、私たちの町の写真も何枚か入れたいそうです。", "./media-v15/11-a1.mp3"]], "b": [["What sport would you like to try?", "I would like to try tennis.", "質問の疑問詞に合う情報を、具体的に一つ答えましょう。", "テニスをやってみたいです。", "./media-v15/11-b0.mp3"], ["Which do you prefer, taking a train or taking a bus?", ["I prefer taking a train.", "I prefer taking a bus."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["電車に乗る方が好きです。", "バスに乗る方が好きです。"], "./media-v15/11-b1.mp3"], ["Why do you think so?", ["Because it usually takes less time.", "Because I can get on near my house."], "直前に選んだ方とつながる理由を伝えましょう。", ["ふつうは時間が短くてすむからです。", "家の近くから乗れるからです。"], "./media-v15/0-b2.mp3"]], "ask": ["今度の休みにやってみたいスポーツ", "What sport do you want to try on your next holiday?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "今度の休みにはどんなスポーツをやってみたいですか？"], "c": ["居間", "A cat is on the sofa. A cushion is on the floor. A lamp is by the window. One child is folding a shirt. Another is reading a book. A woman is holding a curtain.", "物がある場所と、人がしていることの両方を伝えましょう。", "ソファの上に猫がいます。床にクッションがあります。窓のそばにランプがあります。子どもの一人がシャツをたたんでいます。別の子どもが本を読んでいます。女性がカーテンを手に持っています。"], "d": ["Last week, I waited for a bus with my friend. I looked at a bus map, and she held a bag. Then I pointed at the bus, and my friend waved. I got on the bus, and she waved goodbye.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、友達とバスを待ちました。私は路線図を見て、友達はかばんを持っていました。それから私がバスを指さし、友達が手を振りました。私がバスに乗ると、友達が手を振って見送ってくれました。"], "marks": [[18, 17, "right"], [18, 15, "right"], [63, 17, "right"]], "images": ["./media-v15/c11.webp", "./media-v15/d110.webp", "./media-v15/d111.webp", "./media-v15/d112.webp"], "bPromptJa": ["どんなスポーツに挑戦してみたいですか？", "電車に乗るのと、バスに乗るのでは、どちらが好きですか？", "なぜそう思いますか？"]}, {"name": "練習問題 13", "student": "ルーカス", "a": [["I have a small notebook for new English words. I write two or three words in it every day. Sometimes I draw a picture beside a word. This helps me remember the word when I study.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "新しい英単語を書く小さなノートを持っています。毎日、単語を二つか三つ書きます。単語の横に絵を描くこともあります。そうすると勉強するときに単語を思い出しやすくなります。", "./media-v15/12-a0.mp3"], ["This is Lily. She joined our school tennis club in June. She practices after school with two friends. She has a game this Saturday. If you are free, come to the court and watch her play.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはリリーです。6月に学校のテニス部に入りました。放課後に友達二人と練習します。今週の土曜日に試合があります。時間があればコートに来て、プレーを見てください。", "./media-v15/12-a1.mp3"]], "b": [["What do you often make with your family?", "We often make soup together.", "質問の疑問詞に合う情報を、具体的に一つ答えましょう。", "よく一緒にスープを作ります。", "./media-v15/12-b0.mp3"], ["Which do you like better, giving a card or giving flowers?", ["I like giving a card better.", "I like giving flowers better."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["カードを贈る方が好きです。", "花を贈る方が好きです。"], "./media-v15/12-b1.mp3"], ["Why do you think so?", ["Because I can write my own message on it.", "Because my friends like colorful flowers."], "直前に選んだ方とつながる理由を伝えましょう。", ["自分の言葉でメッセージを書けるからです。", "友達は色とりどりの花が好きだからです。"], "./media-v15/0-b2.mp3"]], "ask": ["昨日見たテレビ番組", "What TV show did you watch yesterday?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "昨日はどんなテレビ番組を見ましたか？"], "c": ["図書館のカウンター", "There are books on a table. A pen is next to them. A bag is behind a chair. One child is giving a book to the librarian. Another child is writing on a piece of paper. A third child is reading a book.", "物がある場所と、人がしていることの両方を伝えましょう。", "テーブルの上に本があります。その隣にペンがあります。いすの後ろにかばんがあります。子どもの一人が司書に本を渡しています。別の子どもが紙に何かを書いています。もう一人が本を読んでいます。"], "d": ["Last week, I went to the beach with my friend. I built a sandcastle while he looked for shells. Then a wave came near the castle. I stepped back, and my friend held up the shells. I worked on a sandcastle again, and he put a shell on top.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、友達と海岸へ行きました。友達が貝殻を探している間に、砂のお城を作りました。波が近くまで来ました。私は後ろに下がり、友達は貝殻を持ち上げました。私はまた砂のお城を作り、友達は上に貝殻を置きました。"], "marks": [[13, 24, "right"], [13, 18, "right"], [12, 22, "right"]], "images": ["./media-v15/c12.webp", "./media-v15/d120.webp", "./media-v15/d121.webp", "./media-v15/d122.webp"], "bPromptJa": ["家族と一緒によく何を作りますか？", "カードを贈るのと、花を贈るのでは、どちらが好きですか？", "なぜそう思いますか？"]}, {"name": "練習問題 14", "student": "ノア", "a": [["Last month, my family took a train to the beach. We walked along the water and looked for shells. I found a pink one near a rock. Now I keep it on my desk at home.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "先月、家族で電車に乗って海岸へ行きました。水辺を歩いて貝殻を探しました。岩のそばでピンク色の貝殻を見つけました。今は家の机に置いています。", "./media-v15/13-a0.mp3"], ["This is Ben. He likes cooking with his family. On Sundays, he helps his father make lunch. This week, he will make a dish from Canada for our class party. I am looking forward to trying it.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはベンです。家族と料理をするのが好きです。日曜日は父親が昼食を作るのを手伝います。今週はクラスのパーティーにカナダの料理を作ります。食べてみるのが楽しみです。", "./media-v15/13-a1.mp3"]], "b": [["What do you like about your town?", "I like the big park near the river.", "質問の疑問詞に合う情報を、具体的に一つ答えましょう。", "川の近くの大きな公園が好きです。", "./media-v15/13-b0.mp3"], ["Which is better, playing music or listening to music?", ["I think playing music is better.", "I think listening to music is better."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["音楽を演奏する方がよいと思います。", "音楽を聴く方がよいと思います。"], "./media-v15/13-b1.mp3"], ["Why do you think so?", ["Because I enjoy learning new songs.", "Because it helps me relax."], "直前に選んだ方とつながる理由を伝えましょう。", ["新しい曲を覚えるのが楽しいからです。", "リラックスできるからです。"], "./media-v15/0-b2.mp3"]], "ask": ["先月初めて作ったもの", "What did you make for the first time last month?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "先月は何を初めて作りましたか？"], "c": ["理科室", "There are two bottles on the table. A box is under it. A clock is on the wall. One student is using a microscope. Another is writing in a notebook. A third student is holding safety glasses.", "物がある場所と、人がしていることの両方を伝えましょう。", "テーブルの上に瓶が二本あります。その下に箱があります。壁に時計があります。生徒の一人が顕微鏡を使っています。別の生徒がノートに書いています。もう一人が保護メガネを持っています。"], "d": ["Last week, I made lunch with my friend. I cut some bread, and she washed lettuce. Then I made sandwiches with the lettuce, and she poured water into a cup. Finally, we sat at the table with our sandwiches.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、友達と昼食を作りました。私はパンを切り、友達はレタスを洗いました。それから私はレタスでサンドイッチを作り、友達がコップに水を注ぎました。最後に、サンドイッチを前にしてテーブルに座りました。"], "marks": [[18, 17, "right"], [19, 17, "right"], [16, 18, "right"]], "images": ["./media-v15/c13.webp", "./media-v15/d130.webp", "./media-v15/d131.webp", "./media-v15/d132.webp"], "bPromptJa": ["自分の町のどんなところが好きですか？", "音楽を演奏するのと、音楽を聴くのでは、どちらがよいですか？", "なぜそう思いますか？"]}, {"name": "練習問題 15", "student": "ソフィー", "a": [["I play the guitar with my cousin on weekends. At first, I could only play one song. Now I can play three songs. We are going to play one of them at a family party.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "週末はいとことギターを弾きます。最初は一曲しか弾けませんでしたが、今は三曲弾けます。そのうち一曲を家族の集まりで演奏する予定です。", "./media-v15/14-a0.mp3"], ["This is Emma, a student from Australia. She likes to play with dogs. At home, she has two dogs, and she takes them for a walk every day. Today, she will show us pictures of them.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはオーストラリアから来た生徒のエマです。犬と遊ぶのが好きです。家では犬を二匹飼っていて、毎日散歩に連れて行きます。今日は犬の写真を見せてくれます。", "./media-v15/14-a1.mp3"]], "b": [["What are you going to do during the next school holiday?", "I am going to visit my grandparents.", "質問の疑問詞に合う情報を、具体的に一つ答えましょう。", "祖父母を訪ねる予定です。", "./media-v15/14-b0.mp3"], ["Which do you prefer, eating fruit or eating vegetables?", ["I prefer eating fruit.", "I prefer eating vegetables."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["果物を食べる方が好きです。", "野菜を食べる方が好きです。"], "./media-v15/14-b1.mp3"], ["Why do you think so?", ["Because fruit is sweet and easy to eat.", "Because I like many kinds of vegetables."], "直前に選んだ方とつながる理由を伝えましょう。", ["果物は甘くて食べやすいからです。", "いろいろな種類の野菜が好きだからです。"], "./media-v15/0-b2.mp3"]], "ask": ["次の土曜日に写真を撮りたい場所", "Where would you like to take pictures next Saturday?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "次の土曜日はどこで写真を撮りたいですか？"], "c": ["自転車の修理場所", "A helmet is on the stool. A pump is by the wall. A tool box is under the stool. One child is pumping up a tire. Another is holding a bike. An adult is pointing at the wheel.", "物がある場所と、人がしていることの両方を伝えましょう。", "丸いすの上にヘルメットがあります。壁のそばに空気入れがあります。丸いすの下に工具箱があります。子どもの一人がタイヤに空気を入れています。別の子どもが自転車を支えています。大人が車輪を指さしています。"], "d": ["Last week, I walked around town with my friend. I looked at a map while she held a camera. Then I pointed at a statue, and she pointed her camera at it. I stood by the statue, and my friend took a picture.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、友達と町を歩きました。友達がカメラを持ち、私は地図を見ました。それから私が像を指さし、友達は像にカメラを向けました。私が像のそばに立ち、友達が写真を撮りました。"], "marks": [[12, 20, "right"], [9, 27, "right"], [17, 22, "right"]], "images": ["./media-v15/c14.webp", "./media-v15/d140.webp", "./media-v15/d141.webp", "./media-v15/d142.webp"], "bPromptJa": ["次の学校の休みには何をする予定ですか？", "果物を食べるのと、野菜を食べるのでは、どちらが好きですか？", "なぜそう思いますか？"]}, {"name": "練習問題 16", "student": "メイ", "a": [["I went to a small museum with my friend last Sunday. We saw old toys and clothes. There was a photo of our town from many years ago. I want to show the photo to my family.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "この前の日曜日に友達と小さな博物館へ行きました。昔のおもちゃや服を見ました。何年も前の町の写真がありました。その写真を家族に見せたいです。", "./media-v15/15-a0.mp3"], ["This is Alex. He likes to make things with paper. Yesterday, he made a bird for his host brother. He can make flowers, too. If you want to learn, ask him to show you after school.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはアレックスです。紙で物を作るのが好きです。昨日はホームステイ先の兄弟に鳥を作りました。花も作れます。覚えたい人は放課後に作り方を聞いてみてください。", "./media-v15/15-a1.mp3"]], "b": [["How do you usually get to school?", "I usually walk to school.", "質問の疑問詞に合う情報を、具体的に一つ答えましょう。", "ふだんは歩いて学校へ行きます。", "./media-v15/15-b0.mp3"], ["Which do you like better, writing a story or drawing a picture?", ["I like writing a story better.", "I like drawing a picture better."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["物語を書く方が好きです。", "絵を描く方が好きです。"], "./media-v15/15-b1.mp3"], ["Why do you think so?", ["Because I can make my own characters.", "Because I can show my ideas with colors."], "直前に選んだ方とつながる理由を伝えましょう。", ["自分で登場人物を作れるからです。", "色を使って自分の考えを表せるからです。"], "./media-v15/0-b2.mp3"]], "ask": ["普段、英語を勉強する時間帯", "When do you usually study English?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "ふだんはいつ英語を勉強しますか？"], "c": ["海辺のピクニック", "A hat is on the chair. A basket is beside it. A towel is on the sand. A girl is eating a sandwich. A boy is pouring a drink. Another child is taking a picture of the sea.", "物がある場所と、人がしていることの両方を伝えましょう。", "いすの上に帽子があります。そのそばにかごがあります。砂浜にタオルがあります。女の子がサンドイッチを食べています。男の子が飲み物を注いでいます。別の子どもが海の写真を撮っています。"], "d": ["Last week, I practiced the piano with my friend. I played, and my friend turned a page for me. Then a sheet of music fell, and my friend picked it up. I started playing again while my friend held the music open.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、友達とピアノの練習をしました。私が弾き、友達がページをめくってくれました。それから楽譜が一枚落ちて、友達が拾いました。友達が楽譜を開いて持つ間に、私はまた弾き始めました。"], "marks": [[12, 25, "right"], [20, 15, "right"], [16, 25, "right"]], "images": ["./media-v15/c15.webp", "./media-v15/d150.webp", "./media-v15/d151.webp", "./media-v15/d152.webp"], "bPromptJa": ["ふだんはどうやって学校に行きますか？", "物語を書くのと、絵を描くのでは、どちらが好きですか？", "なぜそう思いますか？"]}, {"name": "練習問題 17", "student": "ルーカス", "a": [["My friend gave me some flower seeds in April. I put them in a pot near the window. I check the pot every morning. This week, I saw two small leaves for the first time.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "4月に友達が花の種をくれました。窓のそばの鉢に植えました。毎朝、鉢を見ます。今週、初めて小さな葉を二枚見つけました。", "./media-v15/16-a0.mp3"], ["This is Kate. She started playing volleyball when she was ten. She came to our school in April and joined our team. She is going to play with us at the school event next week.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはケイトです。10歳のときにバレーボールを始めました。4月に私たちの学校に来て、チームに入りました。来週の学校行事で私たちと一緒にプレーする予定です。", "./media-v15/16-a1.mp3"]], "b": [["What do you like to do on a rainy afternoon?", "I like to draw pictures.", "質問の疑問詞に合う情報を、具体的に一つ答えましょう。", "絵を描くのが好きです。", "./media-v15/16-b0.mp3"], ["Which is better, doing an indoor activity or doing an outdoor activity?", ["I think doing an indoor activity is better.", "I think doing an outdoor activity is better."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["屋内で活動する方がよいと思います。", "屋外で活動する方がよいと思います。"], "./media-v15/16-b1.mp3"], ["Why do you think so?", ["Because I can do it when it rains.", "Because I like moving around in the sun."], "直前に選んだ方とつながる理由を伝えましょう。", ["雨が降ってもできるからです。", "日差しの中で体を動かすのが好きだからです。"], "./media-v15/0-b2.mp3"]], "ask": ["この前の日曜日に一緒に出かけた人", "Who did you go out with last Sunday?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "この前の日曜日は誰と出かけましたか？"], "c": ["体育館", "Two towels are on a bench. A bottle is by the bench. A bag is by the door. One student is tying a shoe. Another is carrying a basketball. A third is putting a cone on the floor.", "物がある場所と、人がしていることの両方を伝えましょう。", "ベンチの上にタオルが二枚あります。ベンチのそばにボトルがあります。ドアのそばにかばんがあります。生徒の一人が靴ひもを結んでいます。別の生徒がバスケットボールを運んでいます。もう一人が床にコーンを置いています。"], "d": ["Last week, I went to a pond with my friend. I carried a paper bag, and my friend pointed at the ducks. Then I opened the bag, and she watched from a bench. Later I put the paper bag into a bin while she looked at the ducks.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、友達と池へ行きました。私は紙袋を持ち、友達はカモを指さしました。それから私が袋を開け、友達がベンチから見ていました。そのあと、友達がカモを見ている間に、私は紙袋をゴミ箱に入れました。"], "marks": [[8, 22, "right"], [13, 17, "right"], [8, 22, "right"]], "images": ["./media-v15/c16.webp", "./media-v15/d160.webp", "./media-v15/d161.webp", "./media-v15/d162.webp"], "bPromptJa": ["雨の日の午後は何をするのが好きですか？", "屋内で活動するのと、屋外で活動するのでは、どちらがよいですか？", "なぜそう思いますか？"]}, {"name": "練習問題 18", "student": "ノア", "a": [["I often go to the library after lunch. I usually read books about animals. Yesterday, I found a book about sea turtles. It had many pictures, so I could learn a lot from it.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "昼食のあとによく図書室へ行きます。ふだんは動物の本を読みます。昨日はウミガメの本を見つけました。写真が多かったので、その本からたくさん学べました。", "./media-v15/17-a0.mp3"], ["This is Tom, a student from England. He enjoys listening to music from other countries. Last week, I told him about my favorite singer. Now he wants to listen to more music from Japan.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはイングランドから来た生徒のトムです。外国の音楽を聴くのが好きです。先週、私が好きな歌手について話しました。今はもっと日本の音楽を聴きたいそうです。", "./media-v15/17-a1.mp3"]], "b": [["What game did you play with your friends last week?", "I played basketball with them.", "過去のことを答えるときは、動詞を過去形にします。", "友達とバスケットボールをしました。", "./media-v15/17-b0.mp3"], ["Which do you prefer, shopping near home or shopping in a big town?", ["I prefer shopping near home.", "I prefer shopping in a big town."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["家の近くで買い物をする方が好きです。", "大きな町で買い物をする方が好きです。"], "./media-v15/17-b1.mp3"], ["Why do you think so?", ["Because I can walk to the store.", "Because there are more stores to choose from."], "直前に選んだ方とつながる理由を伝えましょう。", ["お店まで歩いて行けるからです。", "選べるお店が多いからです。"], "./media-v15/0-b2.mp3"]], "ask": ["明日の放課後にすること", "What are you going to do after school tomorrow?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "明日の放課後は何をする予定ですか？"], "c": ["学校の菜園", "A basket is on a table. A shovel is by the fence. Two pots are near a door. One student is watering plants. Another is picking a tomato. A third student is carrying a bag.", "物がある場所と、人がしていることの両方を伝えましょう。", "テーブルの上にかごがあります。柵のそばにシャベルがあります。ドアの近くに鉢が二つあります。生徒の一人が植物に水をやっています。別の生徒がトマトを採っています。もう一人が袋を運んでいます。"], "d": ["Last week, my friend timed me when I ran at school. I tied my shoes while she held a stopwatch. Then I ran past the cones, and she looked at the stopwatch. She showed me my time, and I raised both hands.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、私が学校で走ったとき、友達がタイムを計ってくれました。友達がストップウォッチを持っている間に靴ひもを結びました。それから私はコーンの横を走り、友達はストップウォッチを見ました。タイムを見せてくれて、私は両手を上げました。"], "marks": [[20, 23, "right"], [18, 15, "right"], [86, 14, "left"]], "images": ["./media-v15/c17.webp", "./media-v15/d170.webp", "./media-v15/d171.webp", "./media-v15/d172.webp"], "bPromptJa": ["先週、友達と何のゲームやスポーツをしましたか？", "家の近くで買い物をするのと、大きな町で買い物をするのでは、どちらが好きですか？", "なぜそう思いますか？"]}, {"name": "練習問題 19", "student": "ソフィー", "a": [["My family has a dog with long ears. I take him out before breakfast on sunny days. When it rains, we play with a ball inside. He always brings the ball back to me.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "家には耳の長い犬がいます。晴れた日は朝食前に散歩に連れて行きます。雨の日は家の中でボール遊びをします。犬はいつも私にボールを持ってきてくれます。", "./media-v15/18-a0.mp3"], ["This is Lily. She goes swimming every Saturday with her host family. Last month, she could not swim very far. Now she can swim across the pool. She wants to join the school swimming club.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはリリーです。毎週土曜日にホームステイ先の家族と泳ぎに行きます。先月はあまり長い距離を泳げませんでした。今はプールの反対側まで泳げます。学校の水泳部に入りたいそうです。", "./media-v15/18-a1.mp3"]], "b": [["What do you often take with you on a picnic?", "I often take a bottle of water.", "質問の疑問詞に合う情報を、具体的に一つ答えましょう。", "よく水を入れたボトルを持っていきます。", "./media-v15/18-b0.mp3"], ["Which do you like better, going to a library or going to a bookstore?", ["I like going to a library better.", "I like going to a bookstore better."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["図書館に行く方が好きです。", "本屋に行く方が好きです。"], "./media-v15/18-b1.mp3"], ["Why do you think so?", ["Because I can borrow books for free.", "Because I can find new books there."], "直前に選んだ方とつながる理由を伝えましょう。", ["無料で本を借りられるからです。", "新しい本が見つかるからです。"], "./media-v15/0-b2.mp3"]], "ask": ["今度習いたい楽器", "What instrument would you like to learn to play?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "今度はどんな楽器を習いたいですか？"], "c": ["博物館のロビー", "There is a statue behind the counter. A coat is hanging on the wall. A small book is on the bench. One person is looking at a map. Another is giving a piece of paper to a worker. A child is pointing at a dinosaur picture.", "物がある場所と、人がしていることの両方を伝えましょう。", "カウンターの後ろに像があります。壁にコートが掛かっています。ベンチの上に小さな本があります。一人が地図を見ています。別の人が係の人に紙を渡しています。子どもが恐竜の絵を指さしています。"], "d": ["Last week, I made a gift for my teacher with my friend. I wrote a card, and my friend wrapped some flowers. I put the card on the flowers while my friend held them. We gave the flowers to our teacher, and she smiled.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、友達と先生への贈り物を作りました。私はカードを書き、友達は花を包みました。友達が花を持っている間に、カードを付けました。先生に花を渡すと、先生はほほえみました。"], "marks": [[12, 20, "right"], [12, 21, "right"], [15, 23, "right"]], "images": ["./media-v15/c18.webp", "./media-v15/d180.webp", "./media-v15/d181.webp", "./media-v15/d182.webp"], "bPromptJa": ["ピクニックにはよく何を持って行きますか？", "図書館に行くのと、本屋に行くのでは、どちらが好きですか？", "なぜそう思いますか？"]}, {"name": "練習問題 20", "student": "メイ", "a": [["We had a soccer game at school last week. I did not score, but I helped my team by passing the ball. After the game, we talked about what we can do better next time.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "先週、学校でサッカーの試合がありました。得点はしませんでしたが、パスでチームを助けました。試合のあと、次はどうすればもっとよくなるか話し合いました。", "./media-v15/19-a0.mp3"], ["This is Ben from Canada. He likes to ride his bike in the mountains. Yesterday, we rode our bikes along the river. It was his first time there. He wants to go there again with us.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはカナダ出身のベンです。山で自転車に乗るのが好きです。昨日は一緒に川沿いで自転車に乗りました。彼がそこへ行くのは初めてでした。また私たちと行きたいそうです。", "./media-v15/19-a1.mp3"]], "b": [["What kind of movies do you like?", "I like funny movies.", "質問の疑問詞に合う情報を、具体的に一つ答えましょう。", "笑える映画が好きです。", "./media-v15/19-b0.mp3"], ["Which is better, cooking with a recipe or cooking with a friend?", ["I think cooking with a recipe is better.", "I think cooking with a friend is better."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["レシピを見ながら料理する方がよいと思います。", "友達と料理する方がよいと思います。"], "./media-v15/19-b1.mp3"], ["Why do you think so?", ["Because it tells me what to do next.", "Because we can help each other."], "直前に選んだ方とつながる理由を伝えましょう。", ["次に何をすればよいか分かるからです。", "お互いに助け合えるからです。"], "./media-v15/0-b2.mp3"]], "ask": ["先週、図書館で借りたもの", "What did you borrow from the library last week?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "先週、図書館で何を借りましたか？"], "c": ["パン屋", "There is bread on a tray. There is a basket on a shelf. Two cups are by a window. A worker is wrapping bread. One student is counting coins. Another student is carrying a paper bag.", "物がある場所と、人がしていることの両方を伝えましょう。", "トレーにパンがあります。棚にかごがあります。窓のそばにカップが二つあります。店員がパンを包んでいます。生徒の一人が硬貨を数えています。別の生徒が紙袋を運んでいます。"], "d": ["Last week, my bike had a flat tire. I looked at it, and my friend looked at the wheel, too. Then my friend brought a pump while I held the bike. Finally, my friend held the bike, and I put air in the tire.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、自転車のタイヤの空気が抜けました。私が見ると、友達も車輪を見ました。それから私が自転車を支えている間に、友達が空気入れを持ってきました。最後に友達が自転車を支え、私がタイヤに空気を入れました。"], "marks": [[23, 16, "right"], [56, 16, "right"], [31, 17, "right"]], "images": ["./media-v15/c19.webp", "./media-v15/d190.webp", "./media-v15/d191.webp", "./media-v15/d192.webp"], "bPromptJa": ["どんな映画が好きですか？", "レシピを見ながら料理するのと、友達と料理するのでは、どちらがよいですか？", "なぜそう思いますか？"]}, {"name": "練習問題 21", "student": "ルーカス", "a": [["I want to learn how to cook food from other countries. Yesterday, I tried a new dish with my uncle. He showed me how to cut the vegetables. We ate the dish together after cooking.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "外国の料理の作り方を学びたいです。昨日、おじと新しい料理に挑戦しました。おじは野菜の切り方を教えてくれました。料理のあと、一緒にその料理を食べました。", "./media-v15/20-a0.mp3"], ["This is Emma. She likes taking care of flowers. Her family has a small garden in Australia. This spring, she planted flowers at our school. If you go to the front door, you can see them.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはエマです。花の世話が好きです。オーストラリアの家族には小さな庭があります。この春、学校に花を植えました。正面玄関に行くと花を見ることができます。", "./media-v15/20-a1.mp3"]], "b": [["What did you see on your way to school today?", "I saw a dog near the park.", "過去のことを答えるときは、動詞を過去形にします。", "公園の近くで犬を見ました。", "./media-v15/20-b0.mp3"], ["Which do you prefer, playing the guitar or playing the piano?", ["I prefer playing the guitar.", "I prefer playing the piano."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["ギターを弾く方が好きです。", "ピアノを弾く方が好きです。"], "./media-v15/20-b1.mp3"], ["Why do you think so?", ["Because I can carry it to a friend's house.", "Because I like the sound of the piano."], "直前に選んだ方とつながる理由を伝えましょう。", ["友達の家に持っていけるからです。", "ピアノの音が好きだからです。"], "./media-v15/0-b2.mp3"]], "ask": ["来週の昼食に持っていく予定のもの", "What are you going to bring for lunch next week?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "来週は昼食に何を持っていく予定ですか？"], "c": ["バス停", "An umbrella is on the bench. A bag is under it. A map is on a post. A girl is looking at a piece of paper. A boy is looking at his phone. An adult is raising a hand toward the bus.", "物がある場所と、人がしていることの両方を伝えましょう。", "ベンチに傘があります。その下にかばんがあります。柱に路線図があります。女の子が手に持った紙を見ています。男の子がスマートフォンを見ています。大人がバスに向かって手を上げています。"], "d": ["Last week, I made a poster for a school event. I was drawing while my friend was cutting paper. Then I drew some lines on the poster, and my friend held the tape. We put the poster on the wall while another student looked at it.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、学校行事のポスターを作りました。友達が紙を切っている間、私は絵を描きました。それから私がポスターに線を描き、友達はテープを持っていました。別の生徒が見る中、二人でポスターを壁に貼りました。"], "marks": [[12, 23, "right"], [13, 27, "right"], [6, 34, "right"]], "images": ["./media-v15/c20.webp", "./media-v15/d200.webp", "./media-v15/d201.webp", "./media-v15/d202.webp"], "bPromptJa": ["今日、学校に行く途中で何を見ましたか？", "ギターを弾くのと、ピアノを弾くのでは、どちらが好きですか？", "なぜそう思いますか？"]}, {"name": "練習問題 22", "student": "ノア", "a": [["Last Friday, I visited a small book fair near my house. I found a story that my friend likes. I bought the book with my own money. I will give it to her next week.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "この前の金曜日に、家の近くの小さな本の市へ行きました。友達が好きなお話を見つけ、自分のお金でその本を買いました。来週、友達に渡します。", "./media-v15/21-a0.mp3"], ["This is Alex. He is in our cooking club. He often cooks with his brother at home. Last Tuesday, he taught us how to make soup. Next week, we will try a new dish together.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはアレックスです。料理クラブに入っています。家ではよく兄（弟）と料理をします。この前の火曜日に、スープの作り方を教えてくれました。来週は一緒に新しい料理に挑戦します。", "./media-v15/21-a1.mp3"]], "b": [["When do you usually read books?", "I usually read books before I go to bed.", "質問の疑問詞に合う情報を、具体的に一つ答えましょう。", "ふだんは寝る前に本を読みます。", "./media-v15/21-b0.mp3"], ["Which do you like better, buying a paper book or buying a book to read on a tablet?", ["I like buying a paper book better.", "I like buying a book to read on a tablet better."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["紙の本を買う方が好きです。", "タブレットで読める本を買う方が好きです。"], "./media-v15/21-b1.mp3"], ["Why do you think so?", ["Because I like turning the pages.", "Because I can carry many books on one tablet."], "直前に選んだ方とつながる理由を伝えましょう。", ["ページをめくるのが好きだからです。", "一台にたくさんの本を入れて持ち運べるからです。"], "./media-v15/0-b2.mp3"]], "ask": ["好きな季節", "What season do you like best?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "どの季節がいちばん好きですか？"], "c": ["水族館", "A camera is on a bench. A book is on a stand. A bag is beside the bench. One child is pointing at a fish. Another is writing in a notebook. An adult is taking a picture with a phone.", "物がある場所と、人がしていることの両方を伝えましょう。", "ベンチの上にカメラがあります。台に本があります。ベンチのそばにかばんがあります。子どもの一人が魚を指さしています。別の子どもがノートに書いています。大人がスマートフォンで写真を撮っています。"], "d": ["Last week, I went to the park with a dog and a friend. I held the leash, and my friend held a ball. My friend threw the ball, and the dog ran after it. When the dog came back, I held out both hands.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、犬と友達と公園へ行きました。私はリードを持ち、友達はボールを持っていました。友達がボールを投げると、犬は追いかけました。犬が戻ってくると、私は両手を差し出しました。"], "marks": [[8, 15, "right"], [10, 19, "right"], [10, 29, "right"]], "images": ["./media-v15/c21.webp", "./media-v15/d210.webp", "./media-v15/d211.webp", "./media-v15/d212.webp"], "bPromptJa": ["ふだんはいつ本を読みますか？", "紙の本を買うのと、タブレットで読める本を買うのでは、どちらが好きですか？", "なぜそう思いますか？"]}, {"name": "練習問題 23", "student": "ソフィー", "a": [["In my free time, I like to make cards for my friends. I use old paper and draw pictures on it. Last month, I made one for a friend who moved to another town.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "暇なときは友達にカードを作るのが好きです。古い紙を使い、その上に絵を描きます。先月は別の町に引っ越した友達にカードを一枚作りました。", "./media-v15/22-a0.mp3"], ["This is Kate from New Zealand. She went to a museum with me last weekend. She saw an old bike and asked me many questions about it. She wants to go back there with her host family.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはニュージーランド出身のケイトです。先週末、一緒に博物館へ行きました。古い自転車を見て、それについてたくさん質問してくれました。ホームステイ先の家族とまた行きたいそうです。", "./media-v15/22-a1.mp3"]], "b": [["What would you like to do with your friends this summer?", "I would like to go swimming with them.", "質問の疑問詞に合う情報を、具体的に一つ答えましょう。", "友達と泳ぎに行きたいです。", "./media-v15/22-b0.mp3"], ["Which is better, helping in a garden or helping in a kitchen?", ["I think helping in a garden is better.", "I think helping in a kitchen is better."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["庭の手伝いをする方がよいと思います。", "台所の手伝いをする方がよいと思います。"], "./media-v15/22-b1.mp3"], ["Why do you think so?", ["Because I like seeing plants grow.", "Because I can learn to cook new dishes."], "直前に選んだ方とつながる理由を伝えましょう。", ["植物が育つのを見るのが好きだからです。", "新しい料理を学べるからです。"], "./media-v15/0-b2.mp3"]], "ask": ["学校へ来るときに通る場所", "What do you pass on your way to school?", "on your way to school は「学校へ向かう途中で」です。", "学校へ向かう途中でどんな場所を通りますか？"], "c": ["掃除中の教室", "A bucket is by the door. A cloth is on a desk. A broom is against a wall. One student is cleaning the floor. Another student is cleaning a window. A third student is holding a chair.", "物がある場所と、人がしていることの両方を伝えましょう。", "ドアのそばにバケツがあります。机の上にぞうきんがあります。壁にほうきが立て掛けてあります。生徒の一人が床を掃除しています。別の生徒が窓を拭いています。もう一人がいすを持っています。"], "d": ["Last week, it snowed. I looked out of the window while my friend put on her boots. Outside, I made a big snowball, and she put a smaller one on it. Then I put a hat on our snowman, and she took a picture.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、雪が降りました。友達が長靴を履いている間、私は窓の外を見ました。外で私が大きな雪玉を作り、友達がその上に小さな雪玉を置きました。私が雪だるまに帽子をかぶせ、友達が写真を撮りました。"], "marks": [[22, 16, "right"], [27, 22, "right"], [12, 19, "right"]], "images": ["./media-v15/c22.webp", "./media-v15/d220.webp", "./media-v15/d221.webp", "./media-v15/d222.webp"], "bPromptJa": ["今年の夏は、友達と何をしてみたいですか？", "庭の手伝いをするのと、台所の手伝いをするのでは、どちらがよいですか？", "なぜそう思いますか？"]}, {"name": "練習問題 24", "student": "メイ", "a": [["My brother showed me how to ride a bike last summer. I was afraid at first, so he walked next to me. Now I can ride to the park. We sometimes go there together.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "去年の夏、兄（弟）が自転車の乗り方を教えてくれました。最初は怖かったので、隣を歩いてくれました。今は公園まで乗って行けます。ときどき一緒にそこへ行きます。", "./media-v15/23-a0.mp3"], ["This is Tom. He is on our school basketball team. He usually practices in the gym before class. Yesterday, he helped me practice passing the ball. I think we can play well together next Saturday.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはトムです。学校のバスケットボールチームに入っています。ふだんは授業前に体育館で練習します。昨日は私のパスの練習を手伝ってくれました。次の土曜日は一緒にうまくプレーできると思います。", "./media-v15/23-a1.mp3"]], "b": [["What do you do when you have free time at home?", "I often listen to music in my room.", "質問の疑問詞に合う情報を、具体的に一つ答えましょう。", "自分の部屋でよく音楽を聴きます。", "./media-v15/23-b0.mp3"], ["Which do you prefer, wearing a hat or using an umbrella on a sunny day?", ["I prefer wearing a hat.", "I prefer using an umbrella on a sunny day."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["帽子をかぶる方が好きです。", "晴れた日に傘をさす方が好きです。"], "./media-v15/23-b1.mp3"], ["Why do you think so?", ["Because it keeps the sun out of my eyes.", "Because it gives me more shade."], "直前に選んだ方とつながる理由を伝えましょう。", ["日差しが目に入らないからです。", "日陰が広くなるからです。"], "./media-v15/0-b2.mp3"]], "ask": ["先週、公園でしたこと", "What did you do at the park last week?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "先週、公園で何をしましたか？"], "c": ["パソコン室", "There are headphones on a desk. There are two notebooks by a computer screen. A bag is beside a chair. One student is typing. Another is pointing at a screen. A third student is plugging in a cable.", "物がある場所と、人がしていることの両方を伝えましょう。", "机の上にヘッドホンがあります。画面のそばにノートが二冊あります。いすのそばにかばんがあります。生徒の一人が文字を打っています。別の生徒が画面を指さしています。もう一人がケーブルをつないでいます。"], "d": ["Last week, I went to a shop with my friend. I chose a pot, and my friend held a basket. Then I put the plant in the pot while my friend held a bag. I gave the plant to an older woman, and she smiled.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、友達と店へ行きました。私は鉢を選び、友達はかごを持っていました。友達が袋を持っている間に、私は植物を鉢に入れました。年配の女性にその植物を渡すと、女性はほほえみました。"], "marks": [[31, 21, "right"], [20, 21, "right"], [20, 20, "right"]], "images": ["./media-v15/c23.webp", "./media-v15/d230.webp", "./media-v15/d231.webp", "./media-v15/d232.webp"], "bPromptJa": ["家で時間があるときは、何をしますか？", "帽子をかぶるのと、晴れた日に傘をさすのでは、どちらが好きですか？", "なぜそう思いますか？"]}, {"name": "練習問題 25", "student": "ルーカス", "a": [["My class watched a short movie about the ocean. I did not know that some animals live so far down in the water. After class, I looked for more information at the school library.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "クラスで海についての短い映画を見ました。水の中のあんなに深いところにすむ動物がいるとは知りませんでした。授業のあと、学校の図書室でさらに調べました。", "./media-v15/24-a0.mp3"], ["This is Lily from Canada. She likes writing stories in her free time. Last week, she wrote a short story about a cat in our town. She will read it to us in class this afternoon.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはカナダ出身のリリーです。暇なときに物語を書くのが好きです。先週、町の猫について短い話を書きました。今日の午後、授業で読んでくれます。", "./media-v15/24-a1.mp3"]], "b": [["What school event do you enjoy?", "I enjoy our school festival.", "質問の疑問詞に合う情報を、具体的に一つ答えましょう。", "学校の文化祭が楽しいです。", "./media-v15/24-b0.mp3"], ["Which do you like better, visiting a city or visiting the countryside?", ["I like visiting a city better.", "I like visiting the countryside better."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["都会に行く方が好きです。", "田舎に行く方が好きです。"], "./media-v15/24-b1.mp3"], ["Why do you think so?", ["Because there are many things to see.", "Because it is quiet and I can relax."], "直前に選んだ方とつながる理由を伝えましょう。", ["見るものがたくさんあるからです。", "静かでくつろげるからです。"], "./media-v15/0-b2.mp3"]], "ask": ["次に乗ってみたい乗り物", "What would you like to ride next?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "次は何に乗ってみたいですか？"], "c": ["昼休みの中庭", "A lunch box is on the bench. A bottle is under the bench. A ball is by a tree. A girl is opening a lunch box. A boy is reading a book. Another student is feeding the birds.", "物がある場所と、人がしていることの両方を伝えましょう。", "ベンチの上に弁当箱があります。ベンチの下にボトルがあります。木のそばにボールがあります。女の子が弁当箱を開けています。男の子が本を読んでいます。別の生徒が鳥にえさをやっています。"], "d": ["Last week, I went to a museum with my friend. I looked at a map, and she looked at her watch. I pointed at a dinosaur model while she read a sign. Finally, I drew a picture of the dinosaur, and she sat next to me.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、友達と博物館へ行きました。私は地図を見て、友達は腕時計を見ました。友達が案内を読んでいる間、私は恐竜の模型を指さしました。最後に、友達が隣に座り、私は恐竜の絵を描きました。"], "marks": [[7, 27, "right"], [6, 26, "right"], [7, 24, "right"]], "images": ["./media-v15/c24.webp", "./media-v15/d240.webp", "./media-v15/d241.webp", "./media-v15/d242.webp"], "bPromptJa": ["どんな学校行事が楽しいですか？", "都会に行くのと、田舎に行くのでは、どちらが好きですか？", "なぜそう思いますか？"]}, {"name": "練習問題 26", "student": "ノア", "a": [["I started taking pictures of the sky this spring. I take one picture from my window each week. Sometimes the clouds look like animals. I am going to make a small photo book with my pictures.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "この春、空の写真を撮り始めました。毎週、窓から写真を一枚撮ります。雲が動物のように見えることがあります。撮った写真で小さな写真集を作る予定です。", "./media-v15/25-a0.mp3"], ["This is Ben. He is in our class this year. He likes drawing maps. Last Sunday, he drew a map of the park near his home. He wants to use it to show us his favorite places.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはベンです。今年、私たちのクラスにいます。地図を描くのが好きです。この前の日曜日に家の近くの公園の地図を描きました。その地図を使って、お気に入りの場所を見せたいそうです。", "./media-v15/25-a1.mp3"]], "b": [["What do you often buy at a bakery?", "I often buy bread for breakfast.", "質問の疑問詞に合う情報を、具体的に一つ答えましょう。", "よく朝食用のパンを買います。", "./media-v15/25-b0.mp3"], ["Which is better, eating a warm lunch or eating a cold lunch?", ["I think eating a warm lunch is better.", "I think eating a cold lunch is better."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["温かい昼食を食べる方がよいと思います。", "冷たい昼食を食べる方がよいと思います。"], "./media-v15/25-b1.mp3"], ["Why do you think so?", ["Because it is good on cold days.", "Because I can take a sandwich with me."], "直前に選んだ方とつながる理由を伝えましょう。", ["寒い日にちょうどよいからです。", "サンドイッチを持っていけるからです。"], "./media-v15/0-b2.mp3"]], "ask": ["今週末、買う予定のもの", "What are you going to buy this weekend?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "今週末は何を買う予定ですか？"], "c": ["リサイクルセンター", "There are newspapers in a box. Some bottles are on a table. A broom is by the door. One student is putting a bottle in a bin. Another is tying up newspapers. A third student is carrying a box.", "物がある場所と、人がしていることの両方を伝えましょう。", "箱に新聞が入っています。テーブルに瓶が何本かあります。ドアのそばにほうきがあります。生徒の一人が瓶を回収箱に入れています。別の生徒が新聞をひもで縛っています。もう一人が箱を運んでいます。"], "d": ["Last week, I played at a school concert. I opened my guitar case, and my friend held the sheet music. I played the guitar while she turned a page. At the end, we bowed, and the other students clapped.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、学校の音楽会で演奏しました。私はギターのケースを開け、友達は楽譜を持っていました。友達がページをめくり、私はギターを弾きました。最後に二人がおじぎをすると、ほかの生徒が拍手しました。"], "marks": [[22, 15, "right"], [22, 14, "right"], [25, 20, "right"]], "images": ["./media-v15/c25.webp", "./media-v15/d250.webp", "./media-v15/d251.webp", "./media-v15/d252.webp"], "bPromptJa": ["パン屋ではよく何を買いますか？", "温かい昼食と冷たい昼食では、どちらがよいですか？", "なぜそう思いますか？"]}, {"name": "練習問題 27", "student": "ソフィー", "a": [["My school has a place to leave books for other students. I left a comic book there last week. The next day, it was gone. I hope someone found it and had fun reading it.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "学校には、ほかの生徒のために本を置く場所があります。先週、そこに漫画を置きました。翌日にはなくなっていました。誰かが見つけて、楽しく読んでくれたらうれしいです。", "./media-v15/26-a0.mp3"], ["This is Emma, our new classmate from Australia. She enjoys trying new sports. Last month, she played badminton for the first time. She liked it and now plays with her friends after school every Friday.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはオーストラリアから来た新しいクラスメートのエマです。新しいスポーツに挑戦するのが好きです。先月、初めてバドミントンをしました。気に入って、今は毎週金曜日の放課後に友達としています。", "./media-v15/26-a1.mp3"]], "b": [["What did you do after lunch today?", "I talked with my friends.", "過去のことを答えるときは、動詞を過去形にします。", "友達と話しました。", "./media-v15/26-b0.mp3"], ["Which do you prefer, learning from a video or learning from a book?", ["I prefer learning from a video.", "I prefer learning from a book."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["動画で学ぶ方が好きです。", "本で学ぶ方が好きです。"], "./media-v15/26-b1.mp3"], ["Why do you think so?", ["Because I can watch it again.", "Because I can read at my own speed."], "直前に選んだ方とつながる理由を伝えましょう。", ["繰り返し見られるからです。", "自分のペースで読めるからです。"], "./media-v15/0-b2.mp3"]], "ask": ["家でよく作る料理", "What dish do you often make at home?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "家ではどんな料理をよく作りますか？"], "c": ["運動場", "A stopwatch is on a bench. There are shoes underneath the bench. A towel is over the rail. Two students are running. One student is stretching. Someone is blowing a whistle.", "物がある場所と、人がしていることの両方を伝えましょう。", "ベンチにストップウォッチがあります。ベンチの下に靴があります。手すりにタオルが掛かっています。生徒が二人走っています。一人はストレッチをしています。笛を吹いている人がいます。"], "d": ["Last week, I cooked with my friend in class. I poured water into a bowl, and she measured some flour. I spilled the water, and she reached for a towel. I wiped the table while she moved the bowl away.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、授業で友達と料理をしました。私はボウルに水を注ぎ、友達は小麦粉を量りました。私が水をこぼすと、友達はタオルに手を伸ばしました。私はテーブルを拭き、友達はボウルを移動しました。"], "marks": [[21, 17, "right"], [13, 15, "right"], [16, 23, "right"]], "images": ["./media-v15/c26.webp", "./media-v15/d260.webp", "./media-v15/d261.webp", "./media-v15/d262.webp"], "bPromptJa": ["今日は昼食のあとに何をしましたか？", "動画で学ぶのと、本で学ぶのでは、どちらが好きですか？", "なぜそう思いますか？"]}, {"name": "練習問題 28", "student": "メイ", "a": [["I joined a dance group with my friend in May. We practice every Thursday in the school gym. Some steps are difficult for me. My friend shows me the steps again when I need help.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "5月に友達とダンスグループに入りました。毎週木曜日に学校の体育館で練習します。難しいステップもあります。困ったときは友達がもう一度ステップを見せてくれます。", "./media-v15/27-a0.mp3"], ["This is Alex. He belongs to our school art club. This month, he is painting a picture of a mountain near his home. When he finishes it, we will put it on the wall in our classroom.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはアレックスです。学校の美術部に入っています。今月は家の近くの山の絵を描いています。完成したら、教室の壁に飾ります。", "./media-v15/27-a1.mp3"]], "b": [["What do you usually bring to your English class?", "I usually bring a notebook and a pencil.", "質問の疑問詞に合う情報を、具体的に一つ答えましょう。", "ふだんはノートと鉛筆を持っていきます。", "./media-v15/27-b0.mp3"], ["Which do you like better, playing in a park or playing in a gym?", ["I like playing in a park better.", "I like playing in a gym better."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["公園で遊ぶ方が好きです。", "体育館で遊ぶ方が好きです。"], "./media-v15/27-b1.mp3"], ["Why do you think so?", ["Because I can play with my neighbors.", "Because I can play there even when it rains."], "直前に選んだ方とつながる理由を伝えましょう。", ["近所の人たちと遊べるからです。", "雨でも遊べるからです。"], "./media-v15/0-b2.mp3"]], "ask": ["きのう夕食のあとにしたこと", "What did you do after dinner yesterday?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "昨日は夕食のあとに何をしましたか？"], "c": ["音楽会のロビー", "A guitar is on a stand. A bag is under the table. There is a clock on the wall. A student is carrying a case. Another student is putting up a poster. A third student is giving out programs.", "物がある場所と、人がしていることの両方を伝えましょう。", "ギターがスタンドに置いてあります。テーブルの下にかばんがあります。壁に時計があります。一人がケースを運んでいます。別の生徒がポスターを貼っています。もう一人がプログラムを配っています。"], "d": ["Last week, I played basketball with a friend. I bounced the ball while my friend watched me. Then I passed the ball to my friend, and she reached for it. My friend shot the ball, and I clapped for her.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、友達とバスケットボールをしました。友達が見ている間、私はドリブルしました。それから友達にパスを出し、友達はボールに手を伸ばしました。友達がシュートを打ち、私は拍手しました。"], "marks": [[17, 18, "right"], [10, 18, "right"], [6, 45, "right"]], "images": ["./media-v15/c27.webp", "./media-v15/d270.webp", "./media-v15/d271.webp", "./media-v15/d272.webp"], "bPromptJa": ["英語の授業にはふだん何を持って行きますか？", "公園で遊ぶのと、体育館で遊ぶのでは、どちらが好きですか？", "なぜそう思いますか？"]}, {"name": "練習問題 29", "student": "ルーカス", "a": [["Last Sunday, my father and I took a bus to a park. We had lunch under a big tree. After lunch, we watched some children fly kites. I want to try flying a kite there next time.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "この前の日曜日に、父とバスで公園へ行きました。大きな木の下で昼食をとりました。昼食のあと、子どもたちがたこを揚げるのを見ました。次はそこでたこ揚げをしてみたいです。", "./media-v15/28-a0.mp3"], ["This is Kate from England. She likes reading before she goes to bed. Yesterday, we went to the town library together. She found a book about the moon. She wants to tell us about the book tomorrow.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはイングランド出身のケイトです。寝る前に読書をするのが好きです。昨日、一緒に町の図書館へ行きました。月についての本を見つけました。明日、その本について話したいそうです。", "./media-v15/28-a1.mp3"]], "b": [["What would you like to see at a museum?", "I would like to see old trains.", "質問の疑問詞に合う情報を、具体的に一つ答えましょう。", "昔の電車を見てみたいです。", "./media-v15/28-b0.mp3"], ["Which is better, watching a game or playing in a game?", ["I think watching a game is better.", "I think playing in a game is better."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["試合を見る方がよいと思います。", "試合に出る方がよいと思います。"], "./media-v15/28-b1.mp3"], ["Why do you think so?", ["Because I can learn from good players.", "Because I enjoy trying my best with my team."], "直前に選んだ方とつながる理由を伝えましょう。", ["上手な選手から学べるからです。", "チームと全力を出すのが楽しいからです。"], "./media-v15/0-b2.mp3"]], "ask": ["行ってみたい博物館", "What museum would you like to visit?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "どの博物館に行ってみたいですか？"], "c": ["雨の日の公園", "There are two umbrellas in a stand. There is a sign on a fence. A bag is on a bench. A girl is shaking water off an umbrella. One student is pulling up their hood. Another student is stepping around a puddle.", "物がある場所と、人がしていることの両方を伝えましょう。", "傘立てに傘が二本あります。柵に看板があります。ベンチにかばんがあります。女の子が傘の水を振り落としています。生徒の一人がフードを引き上げています。別の生徒が水たまりを避けて歩いています。"], "d": ["Last week, I worked in the school garden. I picked tomatoes, and my friend held the basket for me. Then I washed the tomatoes, and my friend held a plate. We gave the tomatoes to our teacher, and she smiled.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、学校の菜園で作業をしました。私はトマトを採り、友達はかごを持ってくれました。それから私がトマトを洗い、友達は皿を持ちました。先生にトマトを渡すと、先生はほほえみました。"], "marks": [[37, 24, "right"], [13, 18, "right"], [10, 22, "right"]], "images": ["./media-v15/c28.webp", "./media-v15/d280.webp", "./media-v15/d281.webp", "./media-v15/d282.webp"], "bPromptJa": ["博物館では何を見てみたいですか？", "試合を見るのと、試合に出るのでは、どちらがよいですか？", "なぜそう思いますか？"]}, {"name": "練習問題 30", "student": "ノア", "a": [["I like to watch the stars on clear nights. Last week, my friend lent me a book about them. I found a picture that looked like the sky above my house. I showed it to my sister.", "文の終わりで短く区切り、時間を表す言葉をはっきり読みましょう。", "晴れた夜に星を見るのが好きです。先週、友達が星の本を貸してくれました。家の上の空に似た絵を見つけ、姉（妹）に見せました。", "./media-v15/29-a0.mp3"], ["This is Tom. He came here in July. He likes going to the beach and looking for shells. He showed us some shells from his country yesterday. Next weekend, he will go to the beach with his host family.", "紹介している相手の名前をはっきり読み、文を意味のまとまりに分けましょう。", "こちらはトムです。7月にこちらへ来ました。海岸に行って貝殻を探すのが好きです。昨日、出身国の貝殻をいくつか見せてくれました。来週末はホームステイ先の家族と海岸へ行きます。", "./media-v15/29-a1.mp3"]], "b": [["What do you enjoy doing in the evening?", "I enjoy reading stories before bed.", "質問の疑問詞に合う情報を、具体的に一つ答えましょう。", "寝る前に物語を読むのが好きです。", "./media-v15/29-b0.mp3"], ["Which do you prefer, visiting a museum with friends or visiting a museum alone?", ["I prefer visiting a museum with friends.", "I prefer visiting a museum alone."], "二つの選択肢のうち、自分が選んだ方を答えます。", ["友達と博物館に行く方が好きです。", "一人で博物館に行く方が好きです。"], "./media-v15/29-b1.mp3"], ["Why do you think so?", ["Because we can talk about the things we see.", "Because I can take my time."], "直前に選んだ方とつながる理由を伝えましょう。", ["見たものについて話せるからです。", "自分のペースで見て回れるからです。"], "./media-v15/0-b2.mp3"]], "ask": ["来週してみたいこと", "What would you like to try next week?", "聞きたいことに合う疑問詞と時制を使い、相手に英語で質問しましょう。", "来週は何に挑戦してみたいですか？"], "c": ["学校の本の市", "There are three books on a table. A box is under the table. There is a sign on the wall. One student is reading a book. Another is counting coins. A third student is putting a book into a bag.", "物がある場所と、人がしていることの両方を伝えましょう。", "テーブルに本が三冊あります。テーブルの下に箱があります。壁に案内があります。一人が本を読んでいます。別の生徒が硬貨を数えています。もう一人が本を袋に入れています。"], "d": ["Last week, I went for a walk by the river with my friend. I read a map, and she drank some water. Then I pointed at a bridge, and she turned to look at it. On the bridge, I took a picture while she looked at the river.", "Last week で始めて、3コマの出来事を順番に過去形で伝えましょう。", "先週、友達と川のそばを散歩しました。私は地図を読み、友達は水を飲みました。それから私が橋を指さすと、友達は振り向いて見ました。橋の上で、友達が川を見ている間に私は写真を撮りました。"], "marks": [[13, 19, "right"], [10, 18, "right"], [12, 21, "right"]], "images": ["./media-v15/c29.webp", "./media-v15/d290.webp", "./media-v15/d291.webp", "./media-v15/d292.webp"], "bPromptJa": ["夕方から夜にかけて、何をするのが好きですか？", "友達と博物館に行くのと、一人で行くのでは、どちらが好きですか？", "なぜそう思いますか？"]}]</script>
+<script>
+'use strict';
+const soundSample = './media-v15/check.mp3';
+const sets = JSON.parse(document.getElementById('data').textContent);
+const el = id => document.getElementById(id);
+const show = (id, visible) => { el(id).hidden = !visible; };
+const make = (tag, text, className) => {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+};
+const labels = ['A-1','A-2','B-1','B-2','B-3','B-4','C','D'];
+const questionTypes = ['音読','音読','会話・質問に答える','会話・二択に答える','会話・理由を答える','会話・英語で質問する','イラスト説明','3コマの説明'];
+const timings = [[30,45],[30,45],[0,20],[0,20],[0,20],[15,20],[20,45],[30,50]];
+let mode, selected, position, phase, timer, player, stream, recorder, context;
+let activeSet;
+const historyKey = 'esatj.history.v1';
+const legacyPoolSize = 3;
+const legacyCombinationCount = legacyPoolSize ** 7;
+const secondPoolSize = 6;
+const currentPoolSize = 30;
+const bankStart = legacyCombinationCount + secondPoolSize ** 7;
+const combinationCount = bankStart + currentPoolSize ** 7;
+const deckKey = 'esatj.decks.v3';
+const pool = sets.map((_, index) => index);
+const slots = [
+  pool, pool, pool, pool, pool,
+  pool.filter(index => sets[index].c),
+  pool.filter(index => sets[index].d)
+];
+const historyDate = new Intl.DateTimeFormat('ja-JP', {year:'numeric', month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit'});
+const compactHistoryDate = new Intl.DateTimeFormat('ja-JP', {month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit'});
+const bookmarkKey = 'esatj.bookmarks.v1';
+const setBookmarkKey = 'esatj.setBookmarks.v1';
+const sequenceKey = 'esatj.history.sequence.v1';
+function readList(key, isValid) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return [];
+    const saved = JSON.parse(raw);
+    if (Array.isArray(saved)) return saved.filter(isValid);
+  } catch {}
+  return null;
+}
+function saveLocal(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+function validSet(entry) {
+  return entry && Number.isSafeInteger(entry.number) && entry.number > 0 &&
+    Number.isInteger(entry.code) && entry.code >= 0 && entry.code < combinationCount &&
+    decodeSet(entry.code).every((index, slot) => slots[slot].includes(index)) &&
+    Number.isFinite(entry.date) && Math.abs(entry.date) <= 8.64e15;
+}
+function validBookmark(entry) {
+  return validSet(entry) && Number.isInteger(entry.part) && entry.part >= 0 && entry.part < labels.length;
+}
+let history = readList(historyKey, validSet)?.slice(0, 30) ?? [];
+let bookmarks = readList(bookmarkKey, validBookmark) ?? [];
+let setBookmarks = readList(setBookmarkKey, validSet) ?? [];
+let libraryEntries = [];
+let fromLibrary = false;
+let sequence = history[0]?.number ?? 0;
+try {
+  const saved = Number(localStorage.getItem(sequenceKey));
+  if (Number.isSafeInteger(saved)) sequence = Math.max(sequence, saved);
+} catch {}
+function entryKey(entry) {
+  return entry.code + ':' + (entry.part ?? 'set');
+}
+function currentEntry() {
+  return libraryEntries[el('pastSets').selectedIndex];
+}
+function renderHistory(preferredKey = entryKey(currentEntry() ?? {})) {
+  history = readList(historyKey, validSet) ?? history;
+  bookmarks = readList(bookmarkKey, validBookmark) ?? bookmarks;
+  setBookmarks = readList(setBookmarkKey, validSet) ?? setBookmarks;
+  const part = el('partFilter').value;
+  const onlySaved = el('savedOnly').checked;
+  const entries = new Map();
+  if (!onlySaved) {
+    for (const item of history) {
+      if (!part) entries.set(entryKey(item), item);
+      else labels.forEach((label, index) => {
+        if (label[0] !== part) return;
+        const question = {...item, part:index};
+        if (!entries.has(entryKey(question))) entries.set(entryKey(question), question);
+      });
+    }
+  }
+  for (const item of bookmarks) {
+    if (!part || labels[item.part][0] === part) entries.set(entryKey(item), item);
+  }
+  if (!part) {
+    for (const item of setBookmarks) entries.set(entryKey(item), item);
+  }
+  libraryEntries = Array.from(entries.values()).sort((a,b) => b.date - a.date || (a.part ?? -1) - (b.part ?? -1));
+  el('pastSets').replaceChildren(...libraryEntries.map((entry, i) => {
+    const saved = isBookmarked(entry) ? '★ ' : '';
+    const name = entry.part === undefined ? 'セット ' + entry.number + '（全8問）' :
+      labels[entry.part] + ' ' + questionTypes[entry.part] + ' · セット ' + entry.number;
+    const date = new Date(entry.date);
+    const formatter = date.getFullYear() === new Date().getFullYear() ? compactHistoryDate : historyDate;
+    return new Option(formatter.format(date) + '　' + saved + name, i);
+  }));
+  const chosen = libraryEntries.findIndex(entry => entryKey(entry) === preferredKey);
+  if (chosen >= 0) el('pastSets').selectedIndex = chosen;
+  show('historyActions', libraryEntries.length > 0);
+  show('historyEmpty', libraryEntries.length === 0);
+  show('resetFilters', Boolean(part || onlySaved));
+  el('historyEmpty').textContent = part || onlySaved ? '条件に合う問題がありません。' : 'まだ練習履歴がありません。';
+  updateLibraryActions();
+}
+function updateLibraryActions() {
+  const entry = currentEntry();
+  if (!entry) return;
+  const wholeSet = entry.part === undefined;
+  el('entryDate').textContent = '作成日時 ' + historyDate.format(entry.date);
+  el('reviewSet').textContent = wholeSet ? '問題を選んで復習' : 'この問題を練習';
+  show('retakeSet', wholeSet);
+  show('deleteSet', wholeSet && history.some(item => item.code === entry.code));
+  updateBookmarkButton(el('saveEntry'), entry);
+}
+function libraryStatus(message) {
+  el('libraryStatus').textContent = message;
+  show('libraryStatus', Boolean(message));
+}
+function remember(code) {
+  history = readList(historyKey, validSet) ?? history;
+  const entry = {code, number:Math.max(sequence, history[0]?.number ?? 0) + 1, date:Date.now()};
+  sequence = entry.number;
+  history = [entry, ...history].slice(0, 30);
+  saveLocal(historyKey, history);
+  saveLocal(sequenceKey, sequence);
+  return entry;
+}
+function isBookmarked(entry) {
+  const list = entry.part === undefined ? setBookmarks : bookmarks;
+  return list.some(item => entryKey(item) === entryKey(entry));
+}
+function updateBookmarkButton(button, entry) {
+  const saved = isBookmarked(entry);
+  button.setAttribute('aria-pressed', String(saved));
+  const label = entry.part === undefined ? 'セットをブックマーク' : 'ブックマーク';
+  button.textContent = saved ? '★ ブックマークを外す' : '☆ ' + label;
+  button.setAttribute('aria-label', saved ? label + 'を解除' : label);
+}
+function toggleBookmark(button, entry) {
+  const whole = entry.part === undefined;
+  const key = whole ? setBookmarkKey : bookmarkKey;
+  const current = readList(key, whole ? validSet : validBookmark) ?? (whole ? setBookmarks : bookmarks);
+  const matches = item => entryKey(item) === entryKey(entry);
+  const next = current.some(matches) ? current.filter(item => !matches(item)) : [entry, ...current];
+  if (whole) setBookmarks = next;
+  else bookmarks = next;
+  const saved = saveLocal(key, next);
+  updateBookmarkButton(button, entry);
+  button.title = saved ? '' : 'このブラウザでは保存できませんでした';
+  return saved;
+}
+let decks = [];
+let generation = 0;
+let recordings = new Map();
+let taking = Promise.resolve();
+let recordMessage = '';
+let audioMessage = '';
+function decodeSet(code) {
+  let value = code;
+  let radix = legacyPoolSize;
+  if (code >= bankStart) {
+    value -= bankStart;
+    radix = currentPoolSize;
+  } else if (code >= legacyCombinationCount) {
+    value -= legacyCombinationCount;
+    radix = secondPoolSize;
+  }
+  return Array.from({length:7}, () => {
+    const index = value % radix;
+    value = Math.floor(value / radix);
+    return index;
+  });
+}
+function generate() {
+  const saved = readList(deckKey, Array.isArray);
+  if (saved?.length === 7) decks = saved;
+  const recent = (readList(historyKey, validSet) ?? history)[0];
+  const last = recent ? decodeSet(recent.code) : [];
+  const indices = slots.map((available, slot) => {
+    const deck = decks[slot];
+    const remaining = deck?.length && deck.every(index => available.includes(index)) ?
+      [...new Set(deck)] : available;
+    const eligible = remaining.length > 1 ? remaining.filter(index => index !== last[slot]) : remaining;
+    const next = eligible[Math.floor(Math.random() * eligible.length)];
+    decks[slot] = remaining.filter(index => index !== next);
+    return next;
+  });
+  saveLocal(deckKey, decks);
+  const code = indices.reduceRight((value, index) => value * currentPoolSize + index, 0);
+  return remember(bankStart + code);
+}
+function selectSet(code) {
+  const indices = decodeSet(code);
+  const pick = () => sets[indices.shift()];
+  const first = pick();
+  const second = pick();
+  const opening = pick();
+  const choice = pick();
+  const question = pick();
+  const picture = pick();
+  const storyIndex = indices[0];
+  const story = pick();
+  selected = {
+    student:choice.student,
+    a:[first.a[0], second.a[1]],
+    b:[opening.b[0], choice.b[1], choice.b[2]],
+    bPromptJa:[opening.bPromptJa[0], choice.bPromptJa[1], choice.bPromptJa[2]],
+    ask:question.ask,
+    c:picture.c,
+    d:story.d,
+    images:[picture.images[0], ...story.images.slice(1)],
+    marks:story.marks,
+    compactStory:storyIndex >= 8
+  };
+}
+renderHistory();
+el('bankInfo').textContent = 'Part Aの各問題・Bの各会話パターンは' + pool.length +
+  '組、イラスト説明は' + slots[5].length + '題、3コマの説明は' + slots[6].length +
+  '題です。それぞれをひと巡りすると再出題されます。Part Bで理由を尋ねる質問は、直前の選択肢に続けて出題されます。';
+if (location.protocol === 'file:') show('download', false);
+function questions() {
+  const set = selected;
+  const guest = '日本に来た留学生の' + set.student + 'と話しています。';
+  return [
+    ...set.a.map(([text, note, translation, audio], i) => ({
+      title:'英文の音読', instruction:i ? '留学生をクラスに紹介します。次の英文を音読してください。' : '自分のことをクラスで話します。次の英文を音読してください。',
+      text, answer:text, translation, note, audio, lang:'en'
+    })),
+    ...set.b.map(([text, answer, note, translation, audio], i) => ({
+      title:'質問に答える', instruction:guest + (i === 2 && mode === 'practice' ? ' 直前の質問で選んだ方について理由を答えてください。' : ' 質問を聞いて、英語で答えてください。'),
+      text, promptTranslation:set.bPromptJa[i], answer, translation, note, audio, lang:'en', listening:true
+    })),
+    {title:'英語で質問する', instruction:guest + ' 次のことを英語で質問してください。',
+      text:set.ask[0], answer:set.ask[1], note:set.ask[2], translation:set.ask[3]},
+    {title:'イラストを説明する', instruction:set.c[0] + 'の絵です。どこに何があるか、誰が何をしているかを、英語でできるだけ多く伝えてください。',
+      images:set.images.slice(0,1), answer:set.c[1], note:set.c[2], translation:set.c[3]},
+    {title:'ナレーション', instruction:'先生に先週の出来事を英語で話します。Me があなたです。絵を1から3の順に見て、次の表現で始めてください。',
+      images:set.images.slice(1), marks:set.marks, compactStory:set.compactStory, text:'Last week …', answer:set.d[0], note:set.d[1], translation:set.d[2], lang:'en'}
+  ];
+}
+function resetMedia() {
+  el('modelAudio').pause();
+  // Stop question and recording playback before leaving or starting another phase.
+  document.querySelectorAll('#practiceReview audio, #reviewList audio').forEach(audio => audio.pause());
+  show('modelError', false);
+  clearInterval(timer);
+  generation += 1;
+  if (player) { player.pause(); player = undefined; }
+}
+function chime() {
+  if (!context || context.state !== 'running') return;
+  const oscillator = context.createOscillator();
+  const volume = context.createGain();
+  oscillator.frequency.value = 880;
+  oscillator.connect(volume).connect(context.destination);
+  volume.gain.value = .10;
+  volume.gain.exponentialRampToValueAtTime(.001, context.currentTime + .23);
+  oscillator.start();
+  oscillator.stop(context.currentTime + .24);
+}
+function unlockAudio() {
+  const AudioType = window.AudioContext || window.webkitAudioContext;
+  if (!context && AudioType) context = new AudioType();
+  if (context) context.resume().catch(() => {});
+}
+function playQuestion(after) {
+  if (player) player.pause();
+  const version = ++generation;
+  player = new Audio(questions()[position].audio);
+  player.addEventListener('ended', () => { if (version === generation) after?.(); }, {once:true});
+  const failed = () => {
+    if (version !== generation) return;
+    audioMessage = '音声を再生できませんでした。再生を押してもう一度お試しください。';
+    updatePhase();
+  };
+  player.addEventListener('error', failed, {once:true});
+  player.play().catch(failed);
+}
+function startRecording() {
+  if (!stream) return;
+  try {
+    recorder = new MediaRecorder(stream);
+    const chunks = [];
+    const key = position;
+    const target = recordings;
+    const current = recorder;
+    current.addEventListener('dataavailable', event => { if (event.data.size) chunks.push(event.data); });
+    taking = new Promise(resolve => {
+      current.addEventListener('stop', () => {
+        if (chunks.length && recordings === target) {
+          if (target.has(key)) URL.revokeObjectURL(target.get(key));
+          target.set(key, URL.createObjectURL(new Blob(chunks, {type:current.mimeType})));
+        }
+        resolve();
+      }, {once:true});
+      current.addEventListener('error', () => {
+        recordMessage = '録音中にエラーが発生しました。';
+        if (phase === 'answer' && key === position) {
+          show('recordingBadge', false);
+          el('timerStatus').textContent = recordMessage;
+        }
+        resolve();
+      }, {once:true});
+    });
+    current.start();
+  } catch {
+    recordMessage = '録音を開始できませんでした。';
+    taking = Promise.resolve();
+  }
+}
+function stopRecording() {
+  if (recorder && recorder.state !== 'inactive') recorder.stop();
+  recorder = undefined;
+  return taking;
+}
+function releaseMic() {
+  if (stream) stream.getTracks().forEach(track => track.stop());
+  stream = undefined;
+}
+function hint(q) {
+   const box=make('details');
+   box.append(make('summary','ヒント'),make('p',q.note));
+   return box;
+ }
+ function review(question, n, title) {
+  const details = make('details');
+  details.append(make('summary', title));
+  if (mode === 'exam' && !question.listening) appendMaterial(details, question);
+  if (question.listening) {
+    const prompt = make('p', question.text, 'english');
+    prompt.lang = 'en';
+    const audio = make('audio');
+    audio.controls = true;
+    audio.preload = 'none';
+    audio.src = question.audio;
+    const promptJa = make('p', '質問の和訳　' + question.promptTranslation, 'question-translation muted');
+    promptJa.lang = 'ja';
+    details.append(prompt, promptJa, audio);
+  }
+  const answers = Array.isArray(question.answer) ? question.answer : [question.answer];
+  const translations = Array.isArray(question.translation) ? question.translation : [question.translation];
+  for (const [i, example] of answers.entries()) {
+    const answer = make('p', example, 'english');
+    answer.lang = 'en';
+    const pair = make('div', '', 'answer-pair');
+    const translation = make('p', '和訳　' + translations[i], 'answer-translation');
+    translation.lang = 'ja';
+    pair.append(answer, translation);
+    details.append(pair);
+  }
+  if(mode==='exam') details.append(make('p','ヒント　'+question.note));
+  if (recordings.has(n)) {
+    const audio = make('audio');
+    audio.controls = true;
+    audio.preload = 'metadata';
+    audio.src = recordings.get(n);
+    details.append(make('p','自分の解答'), audio);
+  }
+  return details;
+}
+function markNarrator(container, point) {
+  container.querySelector('.me-label')?.remove();
+  if (!point) return;
+  const label = make('span', 'Me', 'me-label');
+  label.lang = 'en';
+  label.style.left = 'clamp(18px, ' + point[0] + '%, calc(100% - 18px))';
+  label.style.top = point[1] + '%';
+  label.dataset.pointer = point[2];
+  container.append(label);
+}
+function appendMaterial(material, question) {
+  if (question.text && !question.listening) {
+    const text = make('p', question.text, question.lang ? 'prompt english' : 'prompt');
+    if (question.lang) text.lang = question.lang;
+    material.append(text);
+  }
+  if (question.images) {
+    const frames = make('div', '', 'frames' + (question.images.length === 1 ? ' single' : question.compactStory ? ' compact-story' : ''));
+    question.images.forEach((src, index) => {
+      const panel = make('figure');
+      const img = make('img');
+      img.src = src;
+      img.width = 700;
+      img.height = 405;
+      img.alt = question.images.length === 1 ? '説明するイラスト' : 'ナレーションのイラスト ' + (index + 1);
+      const zoom = make('button', '', 'image-zoom');
+      zoom.type = 'button';
+      zoom.setAttribute('aria-label', img.alt + 'を拡大');
+      zoom.append(img);
+      const mark = question.marks?.[index];
+      markNarrator(zoom, mark);
+      zoom.onclick = () => {
+        el('zoomTitle').textContent = img.alt;
+        el('zoomImage').src = img.src;
+        el('zoomImage').alt = img.alt;
+        markNarrator(el('zoomArtwork'), mark);
+        el('imageDialog').showModal();
+      };
+      panel.append(zoom);
+      if (question.images.length > 1) panel.append(make('figcaption', String(index + 1)));
+      frames.append(panel);
+    });
+    material.append(frames);
+  }
+}
+function renderQuestion(focus = true) {
+  const question = questions()[position];
+  el('index').textContent = 'Part ' + labels[position] + '　·　' + (position + 1) + ' / 8';
+  el('heading').textContent = question.title;
+  el('instruction').textContent = question.instruction;
+  const material = el('material');
+  material.replaceChildren();
+  appendMaterial(material, question);
+  el('questionPicker').selectedIndex = position;
+  show('contextB',position===4 && mode==='practice');if(quest&&position===4)el('instruction').textContent+=' B-2 の質問：'+selected.b[1][0];
+  el('contextB').textContent=position===4?'B-2 の質問　'+selected.b[1][0]:'';
+  setModelAudio(mode === 'practice' && !question.listening ? question.audio : undefined);
+  if (mode === 'practice') {
+    updateBookmarkButton(el('bookmarkQuestion'), {...activeSet, part:position});
+    el('practiceReview').replaceChildren(hint(question),review(question, position, position<2?'模範解答・和訳（音声はお手本で確認）':'模範解答・和訳'));
+  }
+  else el('practiceReview').replaceChildren();
+  if (focus) el('heading').focus();
+  updatePhase();
+}
+function updatePhase() {
+  const question = questions()[position];
+  const [prep, response] = timings[position];
+  const practice = mode === 'practice';
+  const phases = {loading:'イラストを読み込んでいます。', ready:practice ? '' : '準備 ' + prep + '秒 ／ 解答 ' + response + '秒',
+    listening:'質問音声を聞いてください。', prep:'準備時間', answer:'解答時間', saving:'解答を保存中',
+    done:practice ? '解答終了' : (position === 7 ? '試験終了' : '次の問題に進みます。')};
+  el('timerStatus').textContent = [phases[phase], audioMessage, recordMessage].filter(Boolean).join('　');
+  show('clock', !practice && (phase === 'prep' || phase === 'answer'));
+  show('practiceTimer', practice);
+  if (practice) {
+    const completed = ['saving', 'done'].includes(phase);
+    el('prepValue').textContent = prep === 0 ? 'なし' : (completed || phase === 'answer' ? 0 : prep) + '秒';
+    el('answerValue').textContent = (completed ? 0 : response) + '秒';
+    el('prepTime').dataset.running = phase === 'prep';
+    el('answerTime').dataset.running = phase === 'answer';
+  }
+  show('material', mode === 'practice' || phase !== 'ready');
+  show('ready', phase === 'ready' || (mode === 'practice' && phase === 'done'));
+  el('ready').textContent = !practice ? '問題を始める' :
+    question.listening ? (phase === 'done' ? 'もう一度聞いて答える' : '質問を聞いて答える') :
+    (phase === 'done' ? 'タイマーをやり直す' : 'タイマーを開始');
+  show('recordingBadge', phase === 'answer' && recorder?.state === 'recording');
+  show('modelPlayer', practice && !question.listening && Boolean(question.audio) && ['ready','done'].includes(phase));
+  show('listen', phase === 'listening' && Boolean(audioMessage));
+  el('listen').textContent = '質問を再生';
+  show('respond', mode === 'practice' && phase === 'prep');
+  show('finish', practice && phase === 'answer');
+  show('next', practice && phase === 'done');
+  el('next').textContent = quest ? 'スタンプをもらう' : position === 7 ? (mode === 'exam' ? '結果を見る' : '最初の問題へ') : '次の問題';
+  show('practiceReview', mode === 'practice' && ['ready','done'].includes(phase));
+}
+function countdown(seconds, after) {
+  clearInterval(timer);
+  const deadline = performance.now() + seconds * 1000;
+  const tick = () => {
+    const left = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
+    const display = mode === 'practice' ? (phase === 'prep' ? 'prepValue' : 'answerValue') : 'clock';
+    el(display).textContent = left + '秒';
+    if (left === 0) { clearInterval(timer); after(); }
+  };
+  timer = setInterval(tick, 100);
+  tick();
+}
+function answer() {
+  resetMedia();
+  audioMessage = '';
+  phase = 'answer';
+  chime();
+  startRecording();
+  updatePhase();
+  countdown(timings[position][1], finish);
+}
+async function finish() {
+  resetMedia();
+  chime();
+  phase = 'saving';
+  updatePhase();
+  const version = generation;
+  await stopRecording();
+  if (version !== generation) return;
+  phase = 'done';
+  if (mode === 'exam') {
+    updatePhase();
+    setTimeout(() => {
+      if (version !== generation || phase !== 'done') return;
+      if (el('imageDialog').open) el('imageDialog').close();
+      if (position === 7) results();
+      else move(position + 1, true);
+    }, 900);
+    return;
+  }
+  renderQuestion(false);
+  if (!el('imageDialog').open) el('next').focus({preventScroll:true});
+}
+async function begin() {
+  unlockAudio();
+  resetMedia();
+  audioMessage = '';
+  const question = questions()[position];
+  if (question.listening) {
+    phase = 'listening';
+    updatePhase();
+    playQuestion(answer);
+    return;
+  }
+  if (question.images) {
+    const images = Array.from(el('material').querySelectorAll('img'));
+    const pending = images.filter(image => !image.complete || !image.naturalWidth);
+    if (pending.length) {
+      phase = 'loading';
+      updatePhase();
+      const version = generation;
+      try {
+        await Promise.all(pending.map(image => {
+          if (image.complete && !image.naturalWidth) image.src = image.src;
+          return image.decode();
+        }));
+      } catch {
+        if (version !== generation) return;
+        phase = 'ready';
+        audioMessage = 'イラストを読み込めませんでした。もう一度、開始ボタンを押してください。';
+        updatePhase();
+        return;
+      }
+      if (version !== generation) return;
+    }
+  }
+  phase = 'prep';
+  updatePhase();
+  countdown(timings[position][0], answer);
+}
+async function move(n, start = false) {
+  resetMedia();
+  const version = generation;
+  await stopRecording();
+  if (version !== generation) return;
+  audioMessage = '';
+  position = n;
+  phase = 'ready';
+  renderQuestion();
+  if (start) begin();
+}
+function results() {
+  resetMedia();
+  releaseMic();
+  show('session', false);
+  show('results', true);
+  show('checklist', true);
+  el('resultHelp').textContent = recordings.size ? '各問題を開くと、模範解答・ヒントと録音を確認できます。' : '各問題を開くと、模範解答とヒントを確認できます。';
+  updateBookmarkButton(el('bookmarkResult'), activeSet);
+  el('resultTitle').focus();
+  el('reviewList').replaceChildren(...questions().map((question, i) => {
+    const li = make('li');
+    const details = review(question, i, 'Part ' + labels[i] + ' · ' + question.title);
+    const button = make('button', '', 'bookmark-button');
+    const entry = {...activeSet, part:i};
+    updateBookmarkButton(button, entry);
+    button.onclick = () => toggleBookmark(button, entry);
+    details.append(button);
+    li.append(details);
+    return li;
+  }));
+}
+async function home() {
+  resetMedia();
+  setModelAudio(undefined);
+  await stopRecording();
+  releaseMic();
+  recordings.forEach(url => URL.revokeObjectURL(url));
+  recordings = new Map();
+  show('setup', true);
+  show('homeFooter', true);
+  renderHistory();
+  show('session', false);
+  show('results', false);
+  show('checklist', false);
+  if(quest){quest=false;el('play').focus({preventScroll:true});window.scrollTo(0,0);return;}
+  if (fromLibrary) (currentEntry() ? el('pastSets') : el('history').querySelector('summary')).focus();
+  else el(mode === 'practice' ? 'practice' : 'start').focus();
+}
+el('settings').addEventListener('submit', async event => {
+  event.preventDefault();
+  resetMedia();
+  show('soundStatus', false);
+  unlockAudio();
+  const requested = event.submitter?.value ?? 'exam';
+  fromLibrary = requested === 'review' || requested === 'retake';
+  quest = requested==='quest';
+  const questStage = quest ? game.stage : undefined;
+  if (quest) questLap = game.laps;
+  const entry = fromLibrary ? currentEntry() : questStage===4 && game.prev ? remember(game.prev) : generate();
+  if (!entry) return;
+  const {part, ...set} = entry;
+  activeSet = set;
+  initialSet=set;
+  el('numberPicker').options[0].textContent=fromLibrary?'履歴のセット':'ランダムセット';
+  el('numberPicker').value='-1';
+  if (!activeSet) return;
+  mode = requested === 'exam' || requested === 'retake' ? 'exam' : 'practice';
+  selectSet(activeSet.code);
+  for (const src of selected.images) {
+    const preload = new Image();
+    preload.src = src;
+  }
+  recordMessage = '';
+  libraryStatus('');
+  el('play').disabled=true;el('start').disabled = true;
+  el('practice').disabled = true;
+  el('reviewSet').disabled = true;
+  el('retakeSet').disabled = true;
+  el('saveEntry').disabled = true;
+  el('deleteSet').disabled = true;
+  if (el('record').checked) {
+    try {
+      if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) throw new Error();
+      el('setupStatus').textContent = 'マイクの許可を待っています。';
+      show('setupStatus', true);
+      stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    } catch {
+      recordMessage = 'マイクを使えなかったため、録音なしで進めます。';
+    }
+  }
+  show('setupStatus', false);
+  el('play').disabled=false;el('start').disabled = false;
+  el('practice').disabled = false;
+  el('reviewSet').disabled = false;
+  el('retakeSet').disabled = false;
+  el('saveEntry').disabled = false;
+  el('deleteSet').disabled = false;
+  show('setup', false);
+  show('homeFooter', false);
+  show('session', true);
+  const practice = mode === 'practice';
+  show('navigation', practice && !quest);
+  show('practiceControls', practice);
+  if (practice) el('practiceControls').prepend(el('ready'));
+  else el('actions').prepend(el('ready'));
+  show('checklist', mode === 'practice');
+  el('checklist').querySelectorAll('input').forEach(input => { input.checked = false; });
+  el('sessionTitle').textContent = 'セット ' + activeSet.number + ' ／ ' + (mode === 'exam' ? '模擬試験' : 'パート練習');
+  updateBookmarkButton(el('bookmarkSet'), activeSet);
+  if(quest)el('sessionTitle').textContent=jp[questStage]+' ／ スピーキング 3 / 3';
+  move(quest ? questStage : mode === 'exam' ? 0 : (part ?? 0));window.scrollTo(0,0);
+});
+el('questionPicker').replaceChildren(...labels.map((label, i) =>
+  new Option('Part ' + label + '　' + questionTypes[i], i)));
+let initialSet;
+ for(let g=0;g<3;g++){
+   const group=make('optgroup');
+   group.label='第'+(g+1)+'組';
+   for(let i=0;i<10;i++)group.append(new Option(group.label+'　問題 '+(i+1)+' / 10',10*g+i));
+   el('numberPicker').append(group);
+ }
+ el('numberPicker').onchange=async ()=>{
+   const picker=el('numberPicker');
+   picker.disabled=true;
+   resetMedia();
+   await stopRecording();
+   recordings.forEach(url=>URL.revokeObjectURL(url));
+   recordings=new Map();
+   const n=Number(picker.value);
+   activeSet=n<0?initialSet:remember(bankStart+slots.reduce((v)=>v*currentPoolSize+n,0));
+   selectSet(activeSet.code);
+   el('sessionTitle').textContent='セット '+activeSet.number+' ／ パート練習';
+   updateBookmarkButton(el('bookmarkSet'),activeSet);
+   el('checklist').querySelectorAll('input').forEach(input=>input.checked=false);
+   await move(position);
+   picker.disabled=false;
+ };
+ el('questionPicker').onchange = () => move(el('questionPicker').selectedIndex);
+el('closeImage').onclick = () => el('imageDialog').close();
+el('soundCheck').onclick = () => {
+  resetMedia();
+  const version = generation;
+  player = new Audio(soundSample);
+  el('soundStatus').textContent = '確認用の英語音声を再生しています。';
+  show('soundStatus', true);
+  player.addEventListener('ended', () => {
+    if (version === generation) el('soundStatus').textContent = '聞こえないときは、端末の音量を確認してください。';
+  }, {once:true});
+  player.play().catch(() => {
+    if (version === generation) el('soundStatus').textContent = '再生できませんでした。音量を確認して、もう一度お試しください。';
+  });
+};
+el('bookmarkQuestion').onclick = () => toggleBookmark(el('bookmarkQuestion'), {...activeSet, part:position});
+el('bookmarkSet').onclick = () => toggleBookmark(el('bookmarkSet'), activeSet);
+el('bookmarkResult').onclick = () => toggleBookmark(el('bookmarkResult'), activeSet);
+el('savedOnly').onchange = () => renderHistory();
+el('partFilter').onchange = () => renderHistory();
+el('pastSets').onchange = updateLibraryActions;
+el('resetFilters').onclick = () => {
+  el('savedOnly').checked = false;
+  el('partFilter').value = '';
+  renderHistory();
+  el('partFilter').focus();
+};
+el('saveEntry').onclick = () => {
+  const entry = currentEntry();
+  if (!entry) return;
+  const saved = toggleBookmark(el('saveEntry'), entry);
+  const marked = isBookmarked(entry);
+  renderHistory(entryKey(entry));
+  if (!currentEntry()) el('savedOnly').focus();
+  libraryStatus(saved ? (marked ? 'ブックマークに保存しました。' : 'ブックマークを解除しました。') : 'このブラウザに変更を保存できませんでした。');
+};
+el('deleteSet').onclick = () => {
+  const entry = currentEntry();
+  if (!entry || entry.part !== undefined) return;
+  const current = readList(historyKey, validSet) ?? history;
+  const match = current.find(item => item.code === entry.code);
+  if (!match) return;
+  history = current.filter(item => item !== match);
+  const saved = saveLocal(historyKey, history);
+  renderHistory(entryKey(entry));
+  if (!currentEntry()) el('history').querySelector('summary').focus();
+  else if (el('deleteSet').hidden) el('pastSets').focus();
+  const message = 'セット ' + match.number + ' の履歴を削除しました。';
+  libraryStatus(saved ? message + (isBookmarked(entry) ? ' ブックマークは残っています。' : '') : 'このブラウザに削除を保存できませんでした。');
+};
+el('record').onchange = () => show('recordHelp', el('record').checked);
+function formatAudioTime(seconds) {
+  const whole = Math.floor(Number.isFinite(seconds) ? seconds : 0);
+  return Math.floor(whole / 60) + ':' + String(whole % 60).padStart(2, '0');
+}
+function syncModelPlayer() {
+  const audio = el('modelAudio');
+  const seek = el('modelSeek');
+  const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+  seek.disabled = duration === 0;
+  seek.max = duration;
+  seek.value = audio.currentTime;
+  seek.setAttribute('aria-valuetext', formatAudioTime(audio.currentTime));
+  el('modelTime').textContent = formatAudioTime(audio.currentTime) + ' / ' + formatAudioTime(duration);
+  el('modelToggle').textContent = modelFetch ? '読み込み中' : !audio.src && modelSource ? '再読み込み' : audio.paused || audio.ended ? '再生' : '一時停止';
+}
+let modelSource;
+let modelFetch;
+let modelObjectURL;
+async function setModelAudio(src, retry = false) {
+  if (!retry && src === modelSource) return;
+  modelSource = src;
+  modelFetch?.abort();
+  modelFetch = undefined;
+  const audio = el('modelAudio');
+  audio.pause();
+  audio.removeAttribute('src');
+  audio.load();
+  if (modelObjectURL) URL.revokeObjectURL(modelObjectURL);
+  modelObjectURL = undefined;
+  show('modelError', false);
+  if (!src) return;
+  if (src.startsWith('data:')) {
+    audio.src = src;
+    el('modelToggle').disabled = false;
+    el('modelRestart').disabled = false;
+    return;
+  }
+  // Load the short clip in full so seeking works even without server byte ranges.
+  const request = new AbortController();
+  modelFetch = request;
+  el('modelToggle').disabled = true;
+  el('modelRestart').disabled = true;
+  syncModelPlayer();
+  try {
+    const response = await fetch(src, {signal:request.signal});
+    if (!response.ok) throw new Error('Audio download failed');
+    const blob = await response.blob();
+    if (modelFetch !== request) return;
+    modelObjectURL = URL.createObjectURL(blob);
+    audio.src = modelObjectURL;
+    el('modelRestart').disabled = false;
+  } catch {
+    if (modelFetch !== request) return;
+    el('modelError').textContent = 'お手本を読み込めませんでした。もう一度お試しください。';
+    show('modelError', true);
+  } finally {
+    if (modelFetch === request) {
+      modelFetch = undefined;
+      el('modelToggle').disabled = false;
+      syncModelPlayer();
+    }
+  }
+}
+function playModel(fromStart = false) {
+  const audio = el('modelAudio');
+  show('modelError', false);
+  if (!audio.src && modelSource) {
+    setModelAudio(modelSource, true);
+    return;
+  }
+  if (audio.error) audio.load();
+  if (fromStart || audio.ended) audio.currentTime = 0;
+  audio.playbackRate = Number(el('modelRate').value);
+  audio.play().catch(error => {
+    if (error.name === 'AbortError') return;
+    el('modelError').textContent = 'お手本を再生できませんでした。もう一度お試しください。';
+    show('modelError', true);
+  });
+}
+for (const event of ['loadedmetadata', 'durationchange', 'timeupdate', 'play', 'pause', 'ended', 'emptied']) {
+  el('modelAudio').addEventListener(event, syncModelPlayer);
+}
+el('modelToggle').onclick = () => {
+  const audio = el('modelAudio');
+  if (audio.paused || audio.ended) playModel();
+  else audio.pause();
+};
+el('modelRestart').onclick = () => playModel(true);
+el('modelSeek').oninput = event => {
+  el('modelAudio').currentTime = Number(event.currentTarget.value);
+  syncModelPlayer();
+};
+el('modelRate').onchange = event => {
+  el('modelAudio').playbackRate = Number(event.currentTarget.value);
+};
+el('ready').onclick = begin;
+el('listen').onclick = () => {
+  audioMessage = '';
+  updatePhase();
+  playQuestion(phase === 'listening' ? answer : undefined);
+};
+el('respond').onclick = answer;
+el('finish').onclick = finish;
+el('next').onclick = () => quest ? clearCity() : move((position + 1) % 8);
+function leave() {
+  const hasRecording = recordings.size || recorder?.state === 'recording' || (phase === 'saving' && stream);
+  const inExam = mode === 'exam' && !el('session').hidden && phase !== 'ready';
+  if (hasRecording && !window.confirm('ホームに戻ると今回の録音が消えます。戻りますか？')) return;
+  if (!hasRecording && inExam && !window.confirm('模擬試験を途中で終了しますか？')) return;
+  home();
+}
+el('exit').onclick = leave;
+el('home').onclick = leave;
+</script>
+<script src="tour.js?v=22"></script></body>
+</html>
